@@ -64,6 +64,7 @@ function normalizeProduct(value: unknown): CatalogueProductRow | null {
     category: stringOrNull(row["category"]),
     badge: stringOrNull(row["badge"]),
     description: stringOrNull(row["description"]),
+    details: stringOrNull(row["details"]),
     compare_at_price: numberOrNull(row["compare_at_price"]),
   };
 }

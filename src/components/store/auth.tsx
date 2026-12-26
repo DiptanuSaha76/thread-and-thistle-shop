@@ -50,7 +50,9 @@ import {
   type SignupField,
 } from "@/lib/auth";
 import { checkSignupDetails } from "@/lib/signup/functions";
-import campaign from "@/assets/auth-campaign.jpg";
+import frontNight from "@/assets/front-night.webp";
+import frontDay from "@/assets/front-day.webp";
+import { LineStage } from "@/components/store/line";
 import { callingCountries, normalizePhone, signupDetailsSchema } from "@/lib/phone";
 import { dbErrorKey, profileErrorMessage } from "@/lib/store/errors";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -68,14 +70,13 @@ import {
 
 type Perk = [ReactNode, string, string];
 const memberPerks: Perk[] = [
-  [<Tag key="t" />, "Exclusive Offers", "Member-only deals"],
-  [<Package key="p" />, "Faster Checkout", "Save your details"],
+  [<Tag key="t" />, "Saved addresses", "No retyping at checkout"],
+  [<Package key="p" />, "Faster checkout", "Save your details"],
   [<Heart key="h" />, "Wishlist", "Save your favourite items"],
-  [<Truck key="r" />, "Order Tracking", "Track orders easily"],
+  [<Truck key="r" />, "Order tracking", "Track orders easily"],
 ];
 
 function AuthLayout(props: {
-  eyebrow: string;
   title: ReactNode;
   text: string;
   perks: Perk[];
@@ -84,9 +85,12 @@ function AuthLayout(props: {
   return (
     <section className="auth-page container">
       <div className="auth-visual">
-        <img src={campaign} alt="YEARTH oversized cotton t-shirts on a garment rack" width={1024} height={1280} />
+        <LineStage
+          label="Move between night and day"
+          night={<img className="line-picture" src={frontNight} alt="The Dark Matter tee, by night" width={1200} height={1500} draggable={false} />}
+          day={<img className="line-picture" src={frontDay} alt="The Solar Drift 1994 tee, by day" width={1200} height={1500} draggable={false} />}
+        />
         <div className="auth-visual-copy">
-          <span>{props.eyebrow}</span>
           <h2>{props.title}</h2>
           <p>{props.text}</p>
           <ul>
@@ -230,7 +234,7 @@ function SocialButtons({ next }: { next: string }) {
   };
   return (
     <>
-      <div className="auth-or"><span>OR</span></div>
+      <div className="auth-or"><span>or</span></div>
       <Button variant="outline" size="lg" type="button" className="auth-social" disabled={!!pending} onClick={() => go("google")}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9L6.4 14ZM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6Z" /></svg>
         Continue with Google
@@ -306,7 +310,7 @@ function PhoneField(props: {
   const errorId = `${props.id}-error`;
   return (
     <div className="auth-field">
-      <label htmlFor={props.id}>Mobile Number</label>
+      <label htmlFor={props.id}>Mobile number</label>
       <div className="auth-input auth-phone-input">
         <Smartphone />
         <Select value={props.country} onValueChange={props.onCountryChange}>
@@ -371,17 +375,17 @@ export function LoginPage({ next: rawNext }: { next?: string | undefined }) {
     }
   };
   return (
-    <AuthLayout eyebrow="WELCOME TO" title={<>THE YEARTH<br />STORE</>} text="Premium styles for your everyday vibe." perks={memberPerks}>
-      <h1>Login</h1>
-      <p className="auth-sub">Access your account and continue shopping</p>
+    <AuthLayout title="Good to see you." text="Log in to see your orders, addresses and saved pieces." perks={memberPerks}>
+      <h1>Log in</h1>
+      <p className="auth-sub">Pick up where you left off.</p>
       <form onSubmit={submit} className="auth-form" noValidate>
-        <Field id="login-email" label="Email Address" icon={<Mail />} type="email" value={email} onChange={edit("email", setEmail)} placeholder="you@example.com" autoComplete="email" error={errors.email} />
+        <Field id="login-email" label="Email address" icon={<Mail />} type="email" value={email} onChange={edit("email", setEmail)} placeholder="you@example.com" autoComplete="email" error={errors.email} />
         <Field id="login-password" label="Password" icon={<Lock />} type="password" value={password} onChange={edit("password", setPassword)} placeholder="Enter your password" autoComplete="current-password" error={errors.password} />
-        <Link to="/forgot-password" className="auth-forgot">Forgot Password?</Link>
-        <Button size="lg" type="submit" disabled={busy}>{busy ? "Logging in…" : "Login"} <ArrowRight /></Button>
+        <Link to="/forgot-password" className="auth-forgot">Forgot password?</Link>
+        <Button size="lg" type="submit" disabled={busy}>{busy ? "Logging in…" : "Log in"}</Button>
       </form>
       <SocialButtons next={next} />
-      <p className="auth-switch">Don’t have an account? <Link to="/signup" search={{ next }}>Sign Up</Link></p>
+      <p className="auth-switch">Don’t have an account? <Link to="/signup" search={{ next }}>Sign up</Link></p>
     </AuthLayout>
   );
 }
@@ -479,21 +483,21 @@ export function SignupPage({ next: rawNext }: { next?: string | undefined }) {
     }
   };
   return (
-    <AuthLayout eyebrow="JOIN THE COMMUNITY" title={<>THE YEARTH<br />STORE</>} text="Create an account and unlock a better shopping experience." perks={memberPerks}>
-      <h1>Create Your Account</h1>
-      <p className="auth-sub">Join YEARTH Store and start your shopping journey</p>
+    <AuthLayout title="Come on in." text="An account keeps your orders, addresses and saved pieces together." perks={memberPerks}>
+      <h1>Create your account</h1>
+      <p className="auth-sub">It takes a minute, and you need one to place an order.</p>
       <form onSubmit={submit} className="auth-form" noValidate>
         <div className="auth-row">
-          <Field id="su-first" label="First Name" icon={<UserRound />} value={first} onChange={edit("first", setFirst)} placeholder="Enter your first name" autoComplete="given-name" error={errors.first} />
-          <Field id="su-last" label="Last Name" icon={<UserRound />} value={last} onChange={edit("last", setLast)} placeholder="Enter your last name" autoComplete="family-name" error={errors.last} />
+          <Field id="su-first" label="First name" icon={<UserRound />} value={first} onChange={edit("first", setFirst)} placeholder="Enter your first name" autoComplete="given-name" error={errors.first} />
+          <Field id="su-last" label="Last name" icon={<UserRound />} value={last} onChange={edit("last", setLast)} placeholder="Enter your last name" autoComplete="family-name" error={errors.last} />
         </div>
         <PhoneField id="su-mobile" country={country} onCountryChange={edit("mobile", setCountry)} value={mobile} onChange={edit("mobile", setMobile)} error={errors.mobile} />
-        <Field id="su-email" label="Email Address" icon={<Mail />} type="email" value={email} onChange={edit("email", setEmail)} placeholder="you@example.com" autoComplete="email" error={errors.email} />
+        <Field id="su-email" label="Email address" icon={<Mail />} type="email" value={email} onChange={edit("email", setEmail)} placeholder="you@example.com" autoComplete="email" error={errors.email} />
         <Field id="su-password" label="Password" icon={<Lock />} type="password" value={password} onChange={edit("password", setPassword)} placeholder="Create a password" autoComplete="new-password" hint="Must be at least 8 characters with a number and a letter" error={errors.password} />
-        <Button size="lg" type="submit" disabled={busy}>{busy ? "Creating…" : "Create Account"} <ArrowRight /></Button>
+        <Button size="lg" type="submit" disabled={busy}>{busy ? "Creating…" : "Create account"}</Button>
       </form>
       <SocialButtons next={next} />
-      <p className="auth-switch">Already have an account? <Link to="/login" search={{ next }}>Login</Link></p>
+      <p className="auth-switch">Already have an account? <Link to="/login" search={{ next }}>Log in</Link></p>
     </AuthLayout>
   );
 }
@@ -583,9 +587,9 @@ export function VerifyPage({ email, from }: { email?: string | undefined; from?:
     }
   };
   return (
-    <AuthLayout eyebrow="ALMOST THERE" title={<>VERIFY<br />YOUR EMAIL</>} text="We’ve sent a verification email to keep your account safe." perks={verifyPerks}>
+    <AuthLayout title="Check your inbox." text="We’ve sent a verification email to keep your account safe." perks={verifyPerks}>
       <Button variant="ghost" type="button" className="auth-back" onClick={() => navigate({ to: "/signup" })}><ArrowLeft /> Back</Button>
-      <h1>Verify Your Email</h1>
+      <h1>Verify your email</h1>
       <p className="auth-sub">{user ? "Your email is verified." : "Enter the 6-digit code from your email, or open the link in it."}</p>
       {linkError && !user && <p className="auth-notice" role="alert">{linkError}</p>}
       {email ? (
@@ -596,7 +600,7 @@ export function VerifyPage({ email, from }: { email?: string | undefined; from?:
             <Link to="/signup">Edit</Link>
           </div>
           {user ? (
-            <Button size="lg" onClick={finish}>Continue with verified email <ArrowRight /></Button>
+            <Button size="lg" onClick={finish}>Continue with verified email</Button>
           ) : (
             <form onSubmit={verify} className="auth-form" noValidate>
               <InputOTP maxLength={6} value={code} onChange={(v) => { setCode(v); setCodeError(""); }} aria-label="Verification code" aria-invalid={!!codeError} aria-describedby={codeError ? "verify-code-error" : undefined} containerClassName="auth-otp">
@@ -614,12 +618,12 @@ export function VerifyPage({ email, from }: { email?: string | undefined; from?:
                 <Button variant="link" type="button" onClick={resend} disabled={wait > 0 || busy}>Resend code</Button>
                 {wait > 0 && ` in ${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, "0")}`}
               </p>
-              <Button size="lg" type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify & Continue"} <ArrowRight /></Button>
+              <Button size="lg" type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify and continue"}</Button>
             </form>
           )}
           {!user && (
             <>
-              <div className="auth-or"><span>OR</span></div>
+              <div className="auth-or"><span>or</span></div>
               <Button variant="outline" size="lg" asChild className="auth-social"><Link to="/login">I clicked the link — Login</Link></Button>
             </>
           )}
@@ -667,15 +671,15 @@ export function ForgotPasswordPage() {
     }
   };
   return (
-    <AuthLayout eyebrow="NO WORRIES" title={<>RESET YOUR<br />PASSWORD</>} text="We’ll email you a secure link to choose a new password." perks={memberPerks.slice(0, 2)}>
+    <AuthLayout title="It happens." text="We’ll email you a secure link to choose a new password." perks={memberPerks.slice(0, 2)}>
       <Link to="/login" className="auth-back"><ArrowLeft /> Back to login</Link>
-      <h1>Forgot Password</h1>
+      <h1>Forgot your password?</h1>
       {sent ? (
         <p className="auth-sub">If an account exists for {email.trim()}, a reset link is on its way.</p>
       ) : (
         <form onSubmit={submit} className="auth-form" noValidate>
-          <Field id="fp-email" label="Email Address" icon={<Mail />} type="email" value={email} onChange={(v) => { setEmail(v); setError(undefined); }} placeholder="you@example.com" autoComplete="email" error={error} />
-          <Button size="lg" type="submit" disabled={busy}>{busy ? "Sending…" : "Send reset link"} <ArrowRight /></Button>
+          <Field id="fp-email" label="Email address" icon={<Mail />} type="email" value={email} onChange={(v) => { setEmail(v); setError(undefined); }} placeholder="you@example.com" autoComplete="email" error={error} />
+          <Button size="lg" type="submit" disabled={busy}>{busy ? "Sending…" : "Send reset link"}</Button>
         </form>
       )}
     </AuthLayout>
@@ -750,8 +754,8 @@ export function ResetPasswordPage() {
     }
   };
   return (
-    <AuthLayout eyebrow="ALMOST DONE" title={<>NEW<br />PASSWORD</>} text="Choose a strong password you haven’t used before." perks={memberPerks.slice(0, 2)}>
-      <h1>Set a New Password</h1>
+    <AuthLayout title="A fresh start." text="Choose a strong password you haven’t used before." perks={memberPerks.slice(0, 2)}>
+      <h1>Set a new password</h1>
       {mode === "checking" && <p className="auth-sub" role="status">Checking your reset link…</p>}
       {(mode === "invalid" || mode === "missing") && (
         <>
@@ -760,13 +764,13 @@ export function ResetPasswordPage() {
               ? linkMessage || "This password reset link is invalid or has expired. Please request a new one."
               : "Open the link in your password reset email to choose a new password."}
           </p>
-          <Button size="lg" asChild><Link to="/forgot-password">Request a new reset link <ArrowRight /></Link></Button>
+          <Button size="lg" asChild><Link to="/forgot-password">Request a new reset link</Link></Button>
         </>
       )}
       {mode === "ready" && (
         <form onSubmit={submit} className="auth-form" noValidate>
-          <Field id="rp-password" label="New Password" icon={<Lock />} type="password" value={password} onChange={(v) => { setPassword(v); setError(undefined); }} placeholder="Create a password" autoComplete="new-password" hint="Must be at least 8 characters with a number and a letter" error={error} />
-          <Button size="lg" type="submit" disabled={busy}>{busy ? "Updating…" : "Update password"} <ArrowRight /></Button>
+          <Field id="rp-password" label="New password" icon={<Lock />} type="password" value={password} onChange={(v) => { setPassword(v); setError(undefined); }} placeholder="Create a password" autoComplete="new-password" hint="Must be at least 8 characters with a number and a letter" error={error} />
+          <Button size="lg" type="submit" disabled={busy}>{busy ? "Updating…" : "Update password"}</Button>
         </form>
       )}
     </AuthLayout>
@@ -872,19 +876,19 @@ export function CompleteProfilePage({
     }
   };
   return (
-    <AuthLayout eyebrow="ONE LAST STEP" title={<>COMPLETE<br />YOUR PROFILE</>} text="Add your name and mobile number for orders and delivery updates." perks={memberPerks.slice(0, 2)}>
-      <h1>Complete Your Profile</h1>
+    <AuthLayout title="Nearly there." text="Add your name and mobile number for orders and delivery updates." perks={memberPerks.slice(0, 2)}>
+      <h1>Complete your profile</h1>
       <p className="auth-sub">{user?.email ? `Signed in as ${user.email}` : "We need a few details before you continue."}</p>
       {profileError ? (
         <p className="auth-notice" role="alert">{profileError}</p>
       ) : (
         <form onSubmit={submit} className="auth-form" noValidate>
           <div className="auth-row">
-            <Field id="cp-first" label="First Name" icon={<UserRound />} value={first} onChange={edit("first", setFirst)} placeholder="Enter your first name" autoComplete="given-name" error={errors.first} />
-            <Field id="cp-last" label="Last Name" icon={<UserRound />} value={last} onChange={edit("last", setLast)} placeholder="Enter your last name" autoComplete="family-name" error={errors.last} />
+            <Field id="cp-first" label="First name" icon={<UserRound />} value={first} onChange={edit("first", setFirst)} placeholder="Enter your first name" autoComplete="given-name" error={errors.first} />
+            <Field id="cp-last" label="Last name" icon={<UserRound />} value={last} onChange={edit("last", setLast)} placeholder="Enter your last name" autoComplete="family-name" error={errors.last} />
           </div>
           <PhoneField id="cp-mobile" country={country} onCountryChange={edit("mobile", setCountry)} value={mobile} onChange={edit("mobile", setMobile)} error={errors.mobile} />
-          <Button size="lg" type="submit" disabled={busy || !profileReady}>{busy ? "Saving…" : "Save & Continue"} <ArrowRight /></Button>
+          <Button size="lg" type="submit" disabled={busy || !profileReady}>{busy ? "Saving…" : "Save and continue"}</Button>
         </form>
       )}
       <p className="auth-switch">Not you? <Button variant="link" type="button" onClick={() => void signOut()}>Sign out</Button></p>
@@ -1046,13 +1050,13 @@ export function VerifyPhonePage({ next: rawNext }: { next?: string | undefined }
     </p>
   );
   return (
-    <AuthLayout eyebrow="ONE MORE STEP" title={<>VERIFY YOUR<br />MOBILE</>} text="Confirm your mobile number so we can reach you about your orders." perks={phonePerks}>
-      <h1>Verify Your Mobile Number</h1>
+    <AuthLayout title="One quick check." text="Confirm your mobile number so we can reach you about your orders." perks={phonePerks}>
+      <h1>Verify your mobile number</h1>
       {status.isError ? (
         <>
           <p className="auth-notice" role="alert">{status.error instanceof Error ? status.error.message : "Mobile verification isn't available right now."}</p>
           <Button size="lg" onClick={() => void status.refetch()}>
-            Try again <ArrowRight />
+            Try again
           </Button>
           {signOutLine}
         </>
@@ -1103,13 +1107,13 @@ export function VerifyPhonePage({ next: rawNext }: { next?: string | undefined }
                 <Button variant="link" type="button" onClick={() => void send()} disabled={wait > 0 || busy}>Resend code</Button>
                 {wait > 0 && ` in ${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, "0")}`}
               </p>
-              <Button size="lg" type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify & Continue"} <ArrowRight /></Button>
+              <Button size="lg" type="submit" disabled={busy || code.length !== 6}>{busy ? "Verifying…" : "Verify and continue"}</Button>
             </form>
           ) : (
             <div className="auth-form">
               {codeError && <p className="field-error" role="alert">{codeError}</p>}
               <Button size="lg" type="button" onClick={() => void send()} disabled={busy || wait > 0}>
-                {busy ? "Sending…" : wait > 0 ? `Send code in ${wait}s` : "Send code"} <ArrowRight />
+                {busy ? "Sending…" : wait > 0 ? `Send code in ${wait}s` : "Send code"}
               </Button>
             </div>
           )}

@@ -1,0 +1,442 @@
+/* Hero: one figure, lit from two sides */
+.hero {
+  position: relative;
+  height: calc(100svh - var(--header-h) - var(--bar-h));
+  min-height: 34rem;
+  max-height: 70rem;
+}
+.hero-stage {
+  height: 100%;
+  --grip-y: 86%;
+}
+/* Pulled all the way over, the grip waits above the text it would cover. */
+.hero-stage[data-end] {
+  --grip-y: 63%;
+}
+.hero-side {
+  position: absolute;
+  inset: 0;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+}
+[data-light="day"] > .hero-side .hero-photo {
+  background: var(--plaster);
+}
+.hero-plate {
+  --plate: max(100cqw, calc(100cqh * 2560 / 1440));
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--plate) / 2);
+  width: var(--plate);
+  aspect-ratio: 2560 / 1440;
+}
+.hero-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* The cut-out of the figure sits exactly over the same figure in the plate. */
+.hero-figure img {
+  inset: 0 auto auto 29.459%;
+  width: 41.778%;
+  height: 61.905%;
+}
+/* The name is painted on the wall behind him, so it is also lit by the same sun. */
+.hero-word {
+  /* His head takes 14.8% of the plate; the letters fill the wall on both sides of it. */
+  --head: calc(max(100cqw, 100cqh * 2560 / 1440) * 0.148);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--head) minmax(0, 1fr);
+  padding: 8cqh var(--gutter) 0;
+  font-family: var(--font-display);
+  font-size: min(57cqh, (100cqw - var(--head) - 2 * var(--gutter)) / 2.7);
+  font-weight: 680;
+  font-stretch: 70%;
+  line-height: 0.7;
+}
+.hero-word span {
+  display: flex;
+  justify-content: space-between;
+}
+.hero-word span:last-child {
+  grid-column: 3;
+}
+.hero-word i {
+  font-style: normal;
+}
+.line-night .hero-word {
+  color: #e9e2d2;
+  opacity: 0.95;
+}
+.line-day .hero-word {
+  color: #74202f;
+  mix-blend-mode: multiply;
+}
+.hero-copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem) var(--gutter);
+  pointer-events: none;
+}
+.hero-tee {
+  width: 14.5rem;
+  pointer-events: auto;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 4.6vw, 4.5rem);
+  font-weight: 540;
+  font-stretch: 50%;
+  line-height: 0.92;
+}
+.hero-price {
+  margin: 0.6rem 0 1rem;
+}
+
+/* Tees on the homepage */
+.section-heading {
+  display: grid;
+  gap: 0.75rem 2rem;
+  align-items: end;
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+.section-heading p {
+  max-width: 56ch;
+  color: var(--soft);
+}
+.section-heading .text-link {
+  justify-self: start;
+}
+.home-tees {
+  padding-top: clamp(3.5rem, 7vw, 7rem);
+}
+.home-tees .section-heading h2,
+.pairs .section-heading h2,
+.weights .section-heading h2 {
+  font-size: clamp(3rem, 7vw, 6.75rem);
+  line-height: 0.9;
+}
+.home-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
+}
+
+/* All twelve */
+.pairs {
+  padding-top: var(--section);
+}
+.pairs-table {
+  --view: clamp(20rem, 31vw, 33rem);
+  position: relative;
+}
+.pairs-table ol {
+  border-top: 1px solid var(--line);
+}
+.pairs-table li {
+  position: relative;
+  display: grid;
+  height: calc(var(--view) * 1.25 / 12 + 0.55rem);
+  min-height: 2.9rem;
+  grid-template-columns: 3rem minmax(0, 1fr) var(--view) minmax(0, 1fr);
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+}
+.pair-number {
+  align-self: center;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.pair-tee {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.5vw, 2.625rem);
+  font-weight: 540;
+  font-stretch: 50%;
+  line-height: 1;
+  color: var(--soft);
+  transition: color var(--fast);
+}
+.pair-tee[data-side="night"] {
+  justify-content: flex-end;
+}
+.pair-tee[data-side="day"] {
+  grid-column: 4;
+}
+.pair-tee img {
+  display: none;
+}
+li[data-on] .pair-tee,
+.pair-tee:hover {
+  color: var(--ink);
+}
+.pairs-view {
+  position: absolute;
+  top: 0;
+  left: calc(3rem + (100% - 3rem - var(--view)) / 2);
+  width: var(--view);
+  height: 100%;
+}
+.pairs-view .line-stage {
+  --grip-y: 88%;
+  height: 100%;
+  background: var(--sunk);
+}
+.pair-picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.pair-picture[data-on] {
+  z-index: 1;
+  opacity: 1;
+}
+.pairs-caption {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.pairs-caption span {
+  padding: 0.2rem 0.55rem;
+  background: var(--ground);
+}
+
+/* Weights */
+.weights {
+  padding-top: var(--section);
+}
+.weight-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.weight-row button {
+  position: relative;
+  padding: 0 0 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  text-align: left;
+  transition: color var(--fast);
+}
+.weight-row b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 14.5vw, 14rem);
+  font-weight: var(--wght);
+  font-stretch: 50%;
+  font-variant-numeric: lining-nums;
+  line-height: 0.82;
+}
+.weight-row small {
+  display: block;
+  margin-top: 0.7rem;
+}
+.weight-row button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--act);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--medium) var(--ease-cross);
+}
+.weight-row button[aria-pressed="true"],
+.weight-row button:hover {
+  color: var(--ink);
+}
+.weight-row button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Questions */
+.home-questions {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem clamp(2rem, 6vw, 7rem);
+  padding-top: var(--section);
+}
+.home-questions dl {
+  margin-top: 2rem;
+}
+.home-questions dl > div {
+  padding-block: 0.85rem;
+}
+.home-questions dt {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.home-questions dd {
+  color: var(--soft);
+}
+.home-questions details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.home-questions .text-link {
+  display: inline-block;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 1023px) {
+  /* On small screens every pair is a row with its two pictures at the edges. */
+  .pairs-view {
+    display: none;
+  }
+  .pairs-table li {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+    padding-block: 0.5rem;
+  }
+  .pair-number {
+    grid-area: 1 / 2;
+    color: var(--ink);
+    font-weight: 600;
+    text-align: center;
+  }
+  .pair-tee {
+    gap: 0.7rem;
+    padding: 0;
+    color: var(--ink);
+    font-size: 1.375rem;
+  }
+  .pair-tee img {
+    display: block;
+    width: 4rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .pair-tee[data-side="night"] {
+    grid-area: 1 / 1;
+    justify-content: flex-start;
+  }
+  .pair-tee[data-side="day"] {
+    grid-area: 1 / 3;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    text-align: right;
+  }
+}
+/* Phones and upright tablets: the two tees are named on panels under the picture. */
+@media (max-width: 899px), (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    min-height: 35rem;
+    max-height: 64rem;
+  }
+  .hero-stage,
+  .hero-stage[data-end] {
+    --grip-y: calc(100% - 16.5rem); /* just above the panels */
+  }
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-photo {
+    position: relative;
+    flex: 1;
+    inset: auto;
+    min-height: 0;
+  }
+  .hero-copy {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    background: var(--ground);
+    pointer-events: auto;
+  }
+  .hero-tee {
+    width: auto;
+    padding: 1.1rem var(--gutter) 1.4rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    max-height: 54rem;
+  }
+  .hero-stage,
+  .hero-stage[data-end] {
+    --grip-y: calc(100% - 13.75rem);
+  }
+  .line-day .hero-word {
+    color: #8a2436;
+  }
+  .hero-plate {
+    --plate: max(100cqw, calc(100cqh * 900 / 1454));
+    aspect-ratio: 900 / 1454;
+  }
+  .hero-figure img {
+    inset: 0 auto auto -9%;
+    width: 120%;
+  }
+  .hero-word {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    padding: 3.2cqh 0.8rem 0;
+    font-size: 34cqw;
+    font-stretch: 75%;
+    line-height: 0.76;
+  }
+  .hero-word span {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .hero-word span:last-child {
+    grid-column: 2;
+    align-items: flex-end;
+  }
+  .hero-tee {
+    padding: 0.9rem 1rem 1.1rem;
+  }
+  .hero-name {
+    font-size: 2.125rem;
+  }
+  .hero-price {
+    margin: 0.35rem 0 0.7rem;
+    font-size: 0.9375rem;
+  }
+  .hero-tee .btn {
+    width: 100%;
+    height: 2.875rem;
+    padding: 0;
+    font-size: 1.0625rem;
+  }
+  .home-questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weight-row {
+    gap: 0.5rem;
+  }
+  .weight-row b {
+    font-size: 15.6vw;
+  }
+  .weight-row small {
+    font-size: 0.875rem;
+  }
+}

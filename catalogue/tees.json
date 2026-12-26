@@ -1,0 +1,590 @@
+{
+  "price": 1299,
+  "category": "T-Shirts",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "stock_per_size": 10,
+  "tees": [
+    {
+      "slug": "concrete-form",
+      "name": "Concrete Form",
+      "sort_order": 10,
+      "colour": "Charcoal",
+      "colour_hex": "#3a3b3d",
+      "description": "A concrete tower drawn in perspective, with the construction lines left in. A small building mark sits at the centre of the chest.",
+      "details": [
+        "Design: 01",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Boxy, oversize",
+        "Finish: Washed charcoal",
+        "Print: Back and centre chest",
+        "Accent: #b9b6ab"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "atelier-nord",
+      "name": "Atelier Nord",
+      "sort_order": 20,
+      "colour": "Sage",
+      "colour_hex": "#bbb4a1",
+      "description": "The quiet one. Two words across the chest and nothing on the back. The neck is ribbed and the colour is washed to a soft sage beige.",
+      "details": [
+        "Design: 01",
+        "Light: Day",
+        "Fabric: 100% combed cotton, pre-shrunk",
+        "Weight: 240 GSM",
+        "Fit: Boxy, oversized, dropped shoulders",
+        "Finish: Washed sage beige",
+        "Print: Screen print on the chest, plain back",
+        "Accent: #8d8771"
+      ],
+      "pictures": [
+        "front",
+        "back",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "archive-1989",
+      "name": "Archive 1989",
+      "sort_order": 30,
+      "colour": "Cream",
+      "colour_hex": "#dfd6c8",
+      "description": "A ship’s compass engraved in brown ink, ringed with cogs and chart lines. The name is set small across the chest.",
+      "details": [
+        "Design: 02",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Oversize",
+        "Finish: Cream",
+        "Print: Brown ink, back and centre chest",
+        "Accent: #7a5233"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "form-follows-motion",
+      "name": "Form Follows Motion",
+      "sort_order": 40,
+      "colour": "Cream",
+      "colour_hex": "#d8d1c5",
+      "description": "Three lines of type that start to move: the first stands still, the second leans, the third runs off in red. The same lines sit small on the left chest.",
+      "details": [
+        "Design: 02",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Oversized, dropped shoulders",
+        "Finish: Off-white cream",
+        "Print: DTG print, back and left chest",
+        "Accent: #a8382c"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "dark-matter",
+      "name": "Dark Matter",
+      "sort_order": 50,
+      "colour": "Black",
+      "colour_hex": "#17181a",
+      "description": "An eclipse over a row of stone monoliths, printed in silver-grey. A small red and white emblem marks the chest.",
+      "details": [
+        "Design: 03",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 260 GSM",
+        "Fit: Oversize",
+        "Finish: Black",
+        "Print: Silver-grey, back and centre chest",
+        "Accent: #c23a2a"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "solar-drift-1994",
+      "name": "Solar Drift 1994",
+      "sort_order": 60,
+      "colour": "Charcoal",
+      "colour_hex": "#55534e",
+      "description": "A desert road running straight into a low sun, between red mesas and cactus. Half a sun rises over the name on the chest.",
+      "details": [
+        "Design: 03",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Relaxed, dropped shoulders",
+        "Finish: Sun-faded charcoal",
+        "Print: Distressed screen print, back and centre chest",
+        "Accent: #c97a32"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "terra-incognita",
+      "name": "Terra Incognita",
+      "sort_order": 70,
+      "colour": "Forest Green",
+      "colour_hex": "#2b4136",
+      "description": "A mountain range and its pine forest, cut like an old engraving in pale cream. A contour-line badge sits on the left chest.",
+      "details": [
+        "Design: 04",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 230 GSM",
+        "Fit: Oversize",
+        "Finish: Forest green",
+        "Print: Cream ink, back and left chest",
+        "Accent: #a7b08a"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "high-altitude",
+      "name": "High Altitude",
+      "sort_order": 80,
+      "colour": "Forest Green",
+      "colour_hex": "#304838",
+      "description": "Snow peaks above a line of pines, in cream, sand and grey-green. A mountain drawn in contour lines sits on the left chest.",
+      "details": [
+        "Design: 04",
+        "Light: Day",
+        "Fabric: 100% cotton, double-stitched",
+        "Weight: 250 GSM",
+        "Fit: Relaxed, dropped shoulders",
+        "Finish: Forest green",
+        "Print: DTG print, back and left chest",
+        "Accent: #b78a4a"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "structure",
+      "name": "Structure",
+      "sort_order": 90,
+      "colour": "Brown",
+      "colour_hex": "#5b4134",
+      "description": "Tall type in two colours, white over ochre: Structure, Rhythm / Space. The word is repeated on the chest in the colour of the cloth.",
+      "details": [
+        "Design: 05",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Boxy, oversize",
+        "Finish: Brown",
+        "Print: White and ochre, back and tonal chest",
+        "Accent: #d19a35"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "nocturne-sector",
+      "name": "Nocturne Sector",
+      "sort_order": 100,
+      "colour": "Black",
+      "colour_hex": "#1f1f23",
+      "description": "A block of towers plotted on a grid, like an architect’s drawing seen at night. One detail of the plan is repeated on the left chest.",
+      "details": [
+        "Design: 05",
+        "Light: Day",
+        "Fabric: 100% combed cotton",
+        "Weight: 260 GSM",
+        "Fit: Oversized, boxy, dropped shoulders",
+        "Finish: Black",
+        "Print: High-density screen print, back and left chest",
+        "Accent: #9aa3ad"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "kinetic-craft",
+      "name": "Kinetic Craft",
+      "sort_order": 110,
+      "colour": "Navy",
+      "colour_hex": "#38455a",
+      "description": "A breaking wave under a red sun and a crescent moon. A red seal is stamped on the left chest.",
+      "details": [
+        "Design: 06",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Oversize",
+        "Finish: Faded navy",
+        "Print: Cream and red, back and left chest",
+        "Accent: #b8433a"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "tokyo-studio",
+      "name": "Tokyo Studio",
+      "sort_order": 120,
+      "colour": "Slate Blue",
+      "colour_hex": "#51667f",
+      "description": "A crane in flight over rolling waves, in vermilion and cream, with the name down the side in Japanese. A small crane sits on the left chest.",
+      "details": [
+        "Design: 06",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Relaxed, oversized, dropped shoulders",
+        "Finish: Washed slate blue",
+        "Print: Vermilion and cream screen print, back and left chest",
+        "Accent: #c4473a"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "form-07",
+      "name": "Form 07",
+      "sort_order": 130,
+      "colour": "Off-White",
+      "colour_hex": "#e4dfd5",
+      "description": "Broad black brushstrokes behind one line of type, like a gallery poster. A cobalt mark sits on the left chest.",
+      "details": [
+        "Design: 07",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 230 GSM",
+        "Fit: Relaxed, oversize",
+        "Finish: Off-white",
+        "Print: Black brushwork on the back, cobalt mark on the left chest",
+        "Accent: #2f4fa3"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "form-and-shape",
+      "name": "Form & Shape",
+      "sort_order": 140,
+      "colour": "Sand",
+      "colour_hex": "#d7cdbb",
+      "description": "Loose cut-out shapes in cobalt, rust and black that lock together across the back. A smaller piece of the same picture runs across the chest.",
+      "details": [
+        "Design: 07",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Relaxed, unisex, dropped shoulders",
+        "Finish: Warm sand",
+        "Print: DTG print, back and chest",
+        "Accent: #2746b8"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "northern-state",
+      "name": "Northern State",
+      "sort_order": 150,
+      "colour": "Burgundy",
+      "colour_hex": "#551e26",
+      "description": "A winged track print in cream and gold with a cracked, well-worn finish. A crest in a laurel wreath sits on the left chest.",
+      "details": [
+        "Design: 08",
+        "Light: Night",
+        "Fabric: 100% cotton, midweight",
+        "Weight: 210 GSM",
+        "Fit: Regular",
+        "Finish: Burgundy",
+        "Print: Cracked-ink screen print, back and left chest",
+        "Accent: #c79a4b"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "westside-athletic",
+      "name": "Westside Athletic",
+      "sort_order": 160,
+      "colour": "Off-White",
+      "colour_hex": "#cfc7bc",
+      "description": "An arched college print with a big burgundy 88. The chest carries the full name in burgundy and navy, with a round crest.",
+      "details": [
+        "Design: 08",
+        "Light: Day",
+        "Fabric: 100% cotton, pre-shrunk",
+        "Weight: 250 GSM",
+        "Fit: Dropped shoulders",
+        "Finish: Off-white heather",
+        "Print: Cracked-ink print, back and full chest",
+        "Accent: #6d1f33"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "quiet-horizon",
+      "name": "Quiet Horizon",
+      "sort_order": 170,
+      "colour": "Olive Green",
+      "colour_hex": "#6c6b55",
+      "description": "Sun, moon, ferns and wildflowers drawn in one fine line around the name. The name is raised on the chest in the colour of the cloth.",
+      "details": [
+        "Design: 09",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 240 GSM",
+        "Fit: Oversize",
+        "Finish: Faded olive",
+        "Print: Cream ink on the back, tonal chest",
+        "Accent: #cfcaa4"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "botanical-eclipse",
+      "name": "Botanical Eclipse",
+      "sort_order": 180,
+      "colour": "Olive Green",
+      "colour_hex": "#5d5942",
+      "description": "A fine-line sun held between a fern and a flowering branch. The same sun sits small on the left chest.",
+      "details": [
+        "Design: 09",
+        "Light: Day",
+        "Fabric: 100% combed cotton",
+        "Weight: 240 GSM",
+        "Fit: Oversized, dropped shoulders",
+        "Finish: Olive drab",
+        "Print: Cream-ink screen print, back and left chest",
+        "Accent: #d8cfae"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "midnight-express",
+      "name": "Midnight Express",
+      "sort_order": 190,
+      "colour": "Charcoal",
+      "colour_hex": "#37383a",
+      "description": "An express train crosses a stone viaduct above a moonlit sea, steam trailing behind it. A silver monogram sits on the left chest.",
+      "details": [
+        "Design: 10",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Oversize",
+        "Finish: Washed charcoal",
+        "Print: Full-colour print on the back, silver monogram on the left chest",
+        "Accent: #6f93b8"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "espresso-and-sounds",
+      "name": "Espresso & Sounds",
+      "sort_order": 200,
+      "colour": "Espresso",
+      "colour_hex": "#4a352c",
+      "description": "A coffee bar under painted arches, with records floating up out of the cup like steam. Three words sit on the left chest: Espresso, Bar, Vinyl.",
+      "details": [
+        "Design: 10",
+        "Light: Day",
+        "Fabric: 100% combed cotton",
+        "Weight: 250 GSM",
+        "Fit: Boxy, oversized, dropped shoulders",
+        "Finish: Espresso brown",
+        "Print: DTG print, back and left chest",
+        "Accent: #b07a45"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "mono-project-11",
+      "name": "Mono Project 11",
+      "sort_order": 210,
+      "colour": "Grey",
+      "colour_hex": "#7d7d7f",
+      "description": "Concrete stairs photographed in black and white, folding back and forth down the shirt. One solid black bar crosses the chest.",
+      "details": [
+        "Design: 11",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Oversized",
+        "Finish: Faded grey",
+        "Print: Black and white print on the back, black bar on the chest",
+        "Accent: #3c3c3f"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "monoform",
+      "name": "Monoform",
+      "sort_order": 220,
+      "colour": "Grey",
+      "colour_hex": "#959491",
+      "description": "A flight of concrete stairs rising into light, printed large under the name in black and white halftone.",
+      "details": [
+        "Design: 11",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 250 GSM",
+        "Fit: Box fit, dropped shoulders",
+        "Finish: Grey",
+        "Print: Halftone print, back and left chest",
+        "Accent: #5d5d5b"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "atelier-signature",
+      "name": "Atelier Signature",
+      "sort_order": 230,
+      "colour": "Black",
+      "colour_hex": "#17181a",
+      "description": "An ornamental shield in silver and blue with a signature written across it. A small silver mark sits at the centre of the chest.",
+      "details": [
+        "Design: 12",
+        "Light: Night",
+        "Fabric: 100% cotton",
+        "Weight: 260 GSM",
+        "Fit: Oversize",
+        "Finish: Black",
+        "Print: Silver and blue, back and centre chest",
+        "Accent: #5a78b5"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    },
+    {
+      "slug": "new-era-collective",
+      "name": "New Era Collective",
+      "sort_order": 240,
+      "colour": "Charcoal",
+      "colour_hex": "#323235",
+      "description": "Crossed blades in metallic silver over cobalt flames. The name runs across the chest beside a small shield.",
+      "details": [
+        "Design: 12",
+        "Light: Day",
+        "Fabric: 100% cotton",
+        "Weight: 260 GSM",
+        "Fit: Oversized, boxy",
+        "Finish: Washed black",
+        "Print: High-density screen print in metallic silver and cobalt, back and chest",
+        "Accent: #3559a8"
+      ],
+      "pictures": [
+        "back",
+        "front",
+        "art",
+        "detail"
+      ]
+    }
+  ]
+}

@@ -14,9 +14,13 @@ import { toast } from "sonner";
 import { ArrowRight, UserRound, Package, Heart, Headphones, MapPin, CreditCard, ShieldCheck, Settings2, LogOut, Plus, Trash2, Check, Bell, ChevronRight, LayoutDashboard, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumb, ProductGrid, Benefits } from "./shared";
+import { LineStage } from "./line";
 import { useStore } from "@/lib/store/state";
 import { products } from "@/lib/store/catalogue";
-import campaign from "@/assets/campaign.jpg";
+import { teeFacts } from "@/lib/store/tees";
+import { policyContent } from "@/lib/store/policies";
+import frontNight from "@/assets/front-night.webp";
+import frontDay from "@/assets/front-day.webp";
 type SavedAddress = {
   id: string;
   label: string;
@@ -286,91 +290,89 @@ export function AccountPage() {
   const tabTitle = accountTabs.find((tab) => tab.id === activeTab)?.label || "Overview";
 
   if (profileError) {
-    return <main className="container standard-page account-page !max-w-[1500px]"><div role="alert" className="rounded-2xl border border-red-300 bg-red-50 p-8 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">{profileError}</div></main>;
+    return <div className="container standard-page account-page"><div role="alert" className="rounded-none border border-destructive bg-background p-8 text-sm text-destructive">{profileError}</div></div>;
   }
   const authLoading = !ready || !user || !profileReady || holdForProfile;
   if (authLoading || dataLoading) {
-    return <main className="container standard-page account-page !max-w-[1500px]"><div className="rounded-2xl border border-neutral-200 p-8 text-sm text-neutral-500 dark:border-neutral-800">Loading your YEARTH account…</div></main>;
+    return <div className="container standard-page account-page"><div className="rounded-none border border-border p-8 text-sm text-muted-foreground">Loading your YEARTH account…</div></div>;
   }
 
   return (
-    <main className="container standard-page account-page !max-w-[1500px]">
+    <div className="container standard-page account-page">
       <Breadcrumb name="My Account" />
-      {accountError && <div role="alert" className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">{accountError}</div>}
-      <header className="mb-7 border-b border-neutral-200 pb-6 dark:border-neutral-800">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[.22em] text-neutral-500">THE YEARTH MEMBERS AREA</p>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">My Account</h1>
-        <p className="mt-2 text-sm text-neutral-500 sm:text-base">Manage your profile, orders, addresses, payments and preferences.</p>
+      {accountError && <div role="alert" className="mb-5 rounded-none border border-destructive bg-background px-4 py-3 text-sm text-destructive">{accountError}</div>}
+      <header className="mb-7">
+        <h1>My account</h1>
+        <p className="page-subtitle">Manage your profile, orders, addresses, payments and preferences.</p>
       </header>
 
       <div className="grid items-start gap-7 lg:grid-cols-[230px_minmax(0,1fr)] xl:gap-9">
-        <aside className="rounded-2xl border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-950 lg:sticky lg:top-24">
-          <div className="mb-3 flex items-center gap-3 rounded-xl bg-neutral-100 p-3 dark:bg-neutral-900">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"><UserRound size={21} /></span>
-            <div className="min-w-0"><p className="truncate text-sm font-semibold">{name || store.profile || "YEARTH Member"}</p><p className="text-xs text-neutral-500">Your account</p></div>
+        <aside className="rounded-none border border-border bg-card p-3 lg:sticky lg:top-24">
+          <div className="mb-3 flex items-center gap-3 rounded-none bg-secondary p-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-primary text-primary-foreground"><UserRound size={21} /></span>
+            <div className="min-w-0"><p className="truncate text-sm font-semibold">{name || store.profile || "YEARTH Member"}</p><p className="text-xs text-muted-foreground">Your account</p></div>
           </div>
           <nav aria-label="Account sections" className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
             {accountTabs.map(({ id, label, icon: Icon }) => (
-              <button key={id} type="button" onClick={() => { if (id === "orders") { navigate({ to: "/orders" }); return; } setActiveTab(id); }} className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-left text-sm transition ${activeTab === id ? "bg-neutral-950 font-medium text-white dark:bg-white dark:text-neutral-950" : "text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900"}`}>
+              <button key={id} type="button" onClick={() => { if (id === "orders") { navigate({ to: "/orders" }); return; } setActiveTab(id); }} className={`flex min-h-11 items-center gap-3 rounded-none px-3 text-left text-sm transition ${activeTab === id ? "bg-primary font-medium text-primary-foreground" : "text-foreground hover:bg-secondary"}`}>
                 <Icon size={18} strokeWidth={1.7} /><span>{label}</span><ChevronRight size={15} className="ml-auto opacity-50" />
               </button>
             ))}
           </nav>
-          <button type="button" onClick={() => void signOut()} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-lg border-t border-neutral-200 px-3 pt-3 text-left text-sm text-neutral-600 hover:text-red-600 dark:border-neutral-800 dark:text-neutral-400"><LogOut size={18} /> Sign out</button>
+          <button type="button" onClick={() => void signOut()} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-none border-t border-border px-3 pt-3 text-left text-sm text-muted-foreground hover:text-destructive"><LogOut size={18} /> Sign out</button>
         </aside>
 
         <div className="min-w-0">
           {activeTab === "overview" && <div className="space-y-7">
             <div className="grid gap-4 xl:grid-cols-[1.1fr_.9fr]">
-              <section className="rounded-2xl border border-neutral-200 p-5 sm:p-7 dark:border-neutral-800">
+              <section className="rounded-none border border-border p-5 sm:p-7">
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950"><UserRound size={30} /></span>
-                  <div className="min-w-0 flex-1"><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-neutral-500">Welcome back</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">{name || store.profile || "Your YEARTH account"}</h2><p className="mt-1 truncate text-sm text-neutral-500">{email || "Add your email in Personal profile"}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"><Check size={13} /> Account active</span></div>
+                  <span className="flex h-16 w-16 items-center justify-center bg-primary text-primary-foreground"><UserRound size={30} /></span>
+                  <div className="min-w-0 flex-1"><h2 className="mt-1 text-2xl font-semibold tracking-tight">{name || store.profile || "Your YEARTH account"}</h2><p className="mt-1 truncate text-sm text-muted-foreground">{email || "Add your email in Personal profile"}</p><span className="mt-2 inline-flex items-center gap-1 bg-secondary px-2.5 py-1 text-xs text-foreground"><Check size={13} /> Account active</span></div>
                   <button type="button" onClick={() => setActiveTab("profile")} className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4">Edit profile <Pencil size={14} /></button>
                 </div>
-                <div className="mt-6 grid grid-cols-3 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-                  <div><p className="text-2xl font-semibold">{addresses.length}</p><p className="mt-1 text-xs text-neutral-500">Addresses</p></div>
-                  <div className="border-x border-neutral-200 px-4 dark:border-neutral-800"><p className="text-2xl font-semibold">{payments.length}</p><p className="mt-1 text-xs text-neutral-500">Payment methods</p></div>
-                  <div className="pl-4"><p className="text-2xl font-semibold">{wishlistItems.length}</p><p className="mt-1 text-xs text-neutral-500">Wishlist items</p></div>
+                <div className="mt-6 grid grid-cols-3 border-t border-border pt-5">
+                  <div><p className="text-2xl font-semibold">{addresses.length}</p><p className="mt-1 text-xs text-muted-foreground">Addresses</p></div>
+                  <div className="border-x border-border px-4"><p className="text-2xl font-semibold">{payments.length}</p><p className="mt-1 text-xs text-muted-foreground">Payment methods</p></div>
+                  <div className="pl-4"><p className="text-2xl font-semibold">{wishlistItems.length}</p><p className="mt-1 text-xs text-muted-foreground">Wishlist items</p></div>
                 </div>
               </section>
-              <section className="relative flex min-h-52 flex-col justify-between overflow-hidden rounded-2xl bg-neutral-950 p-6 text-white sm:p-7">
-                <div className="absolute -right-10 -top-12 h-48 w-48 rounded-full border border-white/10" /><div className="absolute -right-2 -top-4 h-32 w-32 rounded-full border border-white/10" />
-                <div className="relative"><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-neutral-400">THE YEARTH STORE</p><h2 className="mt-7 max-w-xs text-2xl font-semibold leading-tight">Better fits.<br />Bigger dreams.</h2></div>
-                <Link to="/shop" className="relative mt-7 inline-flex w-fit items-center gap-3 text-xs font-semibold uppercase tracking-wider underline underline-offset-4">Explore collections <ArrowRight size={16} /></Link>
+              <section className="account-promo" data-light="dusk">
+                <h2>Less noise. More you.</h2>
+                <Button asChild variant="outline"><Link to="/shop">Shop all tees</Link></Button>
               </section>
             </div>
             <section>
-              <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight">Manage your account</h2><span className="text-xs text-neutral-500">Quick access</span></div>
+              <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight">Manage your account</h2><span className="text-xs text-muted-foreground">Quick access</span></div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   { title: "My orders", text: "Track deliveries and returns", icon: Package, action: () => navigate({ to: "/orders" }) },
                   { title: "Addresses", text: "Manage shipping addresses", icon: MapPin, action: () => setActiveTab("addresses") },
                   { title: "Payment methods", text: "Manage saved payment labels", icon: CreditCard, action: () => setActiveTab("payments") },
                   { title: "Security", text: "Review account settings", icon: ShieldCheck, action: () => setActiveTab("security") },
-                ].map(({ title, text, icon: Icon, action }) => <button key={title} type="button" onClick={action} className="group flex min-h-32 items-start gap-3 rounded-xl border border-neutral-200 p-4 text-left transition hover:border-neutral-500 hover:shadow-sm dark:border-neutral-800"><Icon size={21} strokeWidth={1.6} /><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs leading-5 text-neutral-500">{text}</span></span><ArrowRight size={15} className="mt-1 transition group-hover:translate-x-1" /></button>)}
+                ].map(({ title, text, icon: Icon, action }) => <button key={title} type="button" onClick={action} className="group flex min-h-32 items-start gap-3 rounded-none border border-border p-4 text-left transition hover:border-foreground hover:shadow-sm"><Icon size={21} strokeWidth={1.6} /><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs leading-5 text-muted-foreground">{text}</span></span><ArrowRight size={15} className="mt-1 transition group-hover:translate-x-1" /></button>)}
               </div>
             </section>
-            <section className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800"><div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">Your wishlist</h2><p className="mt-1 text-sm text-neutral-500">The pieces you’ve saved for later.</p></div><button type="button" onClick={() => setActiveTab("wishlist")} className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4">View wishlist <ArrowRight size={15} /></button></div>{wishlistItems.length ? <ProductGrid items={wishlistItems.slice(0, 4)} /> : <p className="rounded-xl bg-neutral-50 px-4 py-6 text-center text-sm text-neutral-500 dark:bg-neutral-900">Your saved favourites will appear here. Browse the collection to add some.</p>}</section>
+            <section className="rounded-none border border-border p-5"><div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="text-xl font-semibold">Your wishlist</h2><p className="mt-1 text-sm text-muted-foreground">The pieces you’ve saved for later.</p></div><button type="button" onClick={() => setActiveTab("wishlist")} className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4">View wishlist <ArrowRight size={15} /></button></div>{wishlistItems.length ? <ProductGrid items={wishlistItems.slice(0, 4)} /> : <p className="rounded-none bg-secondary px-4 py-6 text-center text-sm text-muted-foreground">Your saved favourites will appear here. Browse the collection to add some.</p>}</section>
           </div>}
 
-          {activeTab === "profile" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><SectionHeading eyebrow="YOUR DETAILS" title="Personal profile" subtitle="Keep your contact details up to date for a smoother checkout." /><form className="mt-7 grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); persistProfile(); }}><Field label="Full name"><input className="field" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your full name" /></Field><Field label="Email address"><input className="field" type="email" value={email} readOnly aria-describedby="account-email-help" placeholder="you@example.com" /></Field><p id="account-email-help" className="text-xs text-neutral-500 sm:col-span-2">Email is managed by Supabase Auth and cannot be changed from this profile form.</p><Field label="Phone number"><input className="field" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" /></Field><div className="flex items-end"><Button type="submit" size="lg" className="w-full sm:w-auto">SAVE PROFILE <Check size={16} /></Button></div><PhoneVerificationNote phone={profile?.phone ?? ""} /></form><p className="mt-5 text-xs leading-5 text-neutral-500">Your name and phone number are saved to your signed-in account. Your email address comes from Supabase Auth and is managed through your sign-in settings.</p></section>}
+          {activeTab === "profile" && <section className="rounded-none border border-border p-5 sm:p-8"><SectionHeading title="Personal profile" subtitle="Keep your contact details up to date for a smoother checkout." /><form className="mt-7 grid gap-5 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); persistProfile(); }}><Field label="Full name"><input className="field" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your full name" /></Field><Field label="Email address"><input className="field" type="email" value={email} readOnly aria-describedby="account-email-help" placeholder="you@example.com" /></Field><p id="account-email-help" className="text-xs text-muted-foreground sm:col-span-2">Your sign-in email can’t be changed here.</p><Field label="Phone number"><input className="field" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" /></Field><div className="flex items-end"><Button type="submit" size="lg" className="w-full sm:w-auto">Save profile <Check size={16} /></Button></div><PhoneVerificationNote phone={profile?.phone ?? ""} /></form><p className="mt-5 text-xs leading-5 text-muted-foreground">Your name and phone number are used for orders and delivery updates.</p></section>}
 
-          {activeTab === "addresses" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><div className="flex flex-wrap items-start justify-between gap-4"><SectionHeading eyebrow="DELIVERY DETAILS" title="Your addresses" subtitle="Save addresses for faster checkout next time." /><Button onClick={openNewAddress}><Plus size={17} /> ADD ADDRESS</Button></div>
-            {addressFormOpen && <form onSubmit={saveAddress} className="mt-6 rounded-xl bg-neutral-50 p-4 sm:p-6 dark:bg-neutral-900"><div className="mb-4 flex items-center justify-between"><h3 className="font-semibold">{editingAddress ? "Edit address" : "Add a new address"}</h3><button type="button" onClick={() => setAddressFormOpen(false)} aria-label="Close address form"><X size={18} /></button></div><div className="grid gap-4 sm:grid-cols-2"><Field label="Address label"><select className="field" value={addressDraft.label} onChange={(e) => setAddressDraft({ ...addressDraft, label: e.target.value })}><option>Home</option><option>Work</option><option>Other</option></select></Field><Field label="Full name"><input className="field" required value={addressDraft.fullName} onChange={(e) => setAddressDraft({ ...addressDraft, fullName: e.target.value })} /></Field><Field label="Phone number"><input className="field" required type="tel" value={addressDraft.phone} onChange={(e) => setAddressDraft({ ...addressDraft, phone: e.target.value })} /></Field><Field label="Address line 1"><input className="field" required value={addressDraft.line1} onChange={(e) => setAddressDraft({ ...addressDraft, line1: e.target.value })} placeholder="House / flat, street" /></Field><Field label="Address line 2 (optional)"><input className="field" value={addressDraft.line2} onChange={(e) => setAddressDraft({ ...addressDraft, line2: e.target.value })} placeholder="Landmark, area" /></Field><Field label="City"><input className="field" required value={addressDraft.city} onChange={(e) => setAddressDraft({ ...addressDraft, city: e.target.value })} /></Field><Field label="State"><input className="field" required value={addressDraft.state} onChange={(e) => setAddressDraft({ ...addressDraft, state: e.target.value })} /></Field><Field label="PIN code"><input className="field" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={addressDraft.pincode} onChange={(e) => setAddressDraft({ ...addressDraft, pincode: e.target.value.replace(/\D/g, "") })} /></Field></div><div className="mt-5 flex flex-wrap gap-3"><Button type="submit">SAVE ADDRESS</Button><Button type="button" variant="outline" onClick={() => setAddressFormOpen(false)}>CANCEL</Button></div></form>}
-            <div className="mt-6 grid gap-4 md:grid-cols-2">{addresses.map((address) => <article key={address.id} className="rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"><div className="flex items-center justify-between gap-3"><span className="inline-flex items-center gap-2 text-sm font-semibold"><MapPin size={17} /> {address.label}</span>{address.isDefault && <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide dark:bg-neutral-900">Default</span>}</div><p className="mt-4 font-medium">{address.fullName}</p><p className="mt-1 text-sm leading-6 text-neutral-500">{address.line1}{address.line2 ? `, ${address.line2}` : ""}<br />{address.city}, {address.state} {address.pincode}<br />{address.phone}</p><div className="mt-5 flex flex-wrap gap-3 border-t border-neutral-100 pt-4 dark:border-neutral-800">{!address.isDefault && <button type="button" onClick={() => setDefaultAddress(address.id)} className="text-xs font-medium underline underline-offset-4">Set as default</button>}<button type="button" onClick={() => { setEditingAddress(address); setAddressDraft({ label: address.label, fullName: address.fullName, phone: address.phone, line1: address.line1, line2: address.line2, city: address.city, state: address.state, pincode: address.pincode }); setAddressFormOpen(true); }} className="text-xs font-medium underline underline-offset-4">Edit</button><button type="button" onClick={() => void removeAddress(address)} className="inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={13} /> Remove</button></div></article>)}{!addresses.length && !addressFormOpen && <EmptyState icon={MapPin} title="No saved addresses yet" text="Add your home or work address to make checkout quicker." action="ADD YOUR FIRST ADDRESS" onAction={openNewAddress} />}</div>
+          {activeTab === "addresses" && <section className="rounded-none border border-border p-5 sm:p-8"><div className="flex flex-wrap items-start justify-between gap-4"><SectionHeading title="Your addresses" subtitle="Save addresses for faster checkout next time." /><Button onClick={openNewAddress}><Plus size={17} /> Add address</Button></div>
+            {addressFormOpen && <form onSubmit={saveAddress} className="mt-6 rounded-none bg-secondary p-4 sm:p-6"><div className="mb-4 flex items-center justify-between"><h3 className="font-semibold">{editingAddress ? "Edit address" : "Add a new address"}</h3><button type="button" onClick={() => setAddressFormOpen(false)} aria-label="Close address form"><X size={18} /></button></div><div className="grid gap-4 sm:grid-cols-2"><Field label="Address label"><select className="field" value={addressDraft.label} onChange={(e) => setAddressDraft({ ...addressDraft, label: e.target.value })}><option>Home</option><option>Work</option><option>Other</option></select></Field><Field label="Full name"><input className="field" required value={addressDraft.fullName} onChange={(e) => setAddressDraft({ ...addressDraft, fullName: e.target.value })} /></Field><Field label="Phone number"><input className="field" required type="tel" value={addressDraft.phone} onChange={(e) => setAddressDraft({ ...addressDraft, phone: e.target.value })} /></Field><Field label="Address line 1"><input className="field" required value={addressDraft.line1} onChange={(e) => setAddressDraft({ ...addressDraft, line1: e.target.value })} placeholder="House / flat, street" /></Field><Field label="Address line 2 (optional)"><input className="field" value={addressDraft.line2} onChange={(e) => setAddressDraft({ ...addressDraft, line2: e.target.value })} placeholder="Landmark, area" /></Field><Field label="City"><input className="field" required value={addressDraft.city} onChange={(e) => setAddressDraft({ ...addressDraft, city: e.target.value })} /></Field><Field label="State"><input className="field" required value={addressDraft.state} onChange={(e) => setAddressDraft({ ...addressDraft, state: e.target.value })} /></Field><Field label="PIN code"><input className="field" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={addressDraft.pincode} onChange={(e) => setAddressDraft({ ...addressDraft, pincode: e.target.value.replace(/\D/g, "") })} /></Field></div><div className="mt-5 flex flex-wrap gap-3"><Button type="submit">Save address</Button><Button type="button" variant="outline" onClick={() => setAddressFormOpen(false)}>Cancel</Button></div></form>}
+            <div className="mt-6 grid gap-4 md:grid-cols-2">{addresses.map((address) => <article key={address.id} className="rounded-none border border-border p-5"><div className="flex items-center justify-between gap-3"><span className="inline-flex items-center gap-2 text-sm font-semibold"><MapPin size={17} /> {address.label}</span>{address.isDefault && <span className="bg-secondary px-2.5 py-1 text-xs font-semibold">Default</span>}</div><p className="mt-4 font-medium">{address.fullName}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{address.line1}{address.line2 ? `, ${address.line2}` : ""}<br />{address.city}, {address.state} {address.pincode}<br />{address.phone}</p><div className="mt-5 flex flex-wrap gap-3 border-t border-border pt-4">{!address.isDefault && <button type="button" onClick={() => setDefaultAddress(address.id)} className="text-xs font-medium underline underline-offset-4">Set as default</button>}<button type="button" onClick={() => { setEditingAddress(address); setAddressDraft({ label: address.label, fullName: address.fullName, phone: address.phone, line1: address.line1, line2: address.line2, city: address.city, state: address.state, pincode: address.pincode }); setAddressFormOpen(true); }} className="text-xs font-medium underline underline-offset-4">Edit</button><button type="button" onClick={() => void removeAddress(address)} className="inline-flex items-center gap-1 text-xs text-destructive"><Trash2 size={13} /> Remove</button></div></article>)}{!addresses.length && !addressFormOpen && <EmptyState icon={MapPin} title="No saved addresses yet" text="Add your home or work address to make checkout quicker." action="Add your first address" onAction={openNewAddress} />}</div>
           </section>}
 
-          {activeTab === "payments" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><div className="flex flex-wrap items-start justify-between gap-4"><SectionHeading eyebrow="CHECKOUT PREFERENCES" title="Payment methods" subtitle="Keep a note of your preferred payment method. No full card details are stored here." /><Button onClick={() => setPaymentFormOpen(true)}><Plus size={17} /> ADD METHOD</Button></div><div className="mt-5 flex items-start gap-3 rounded-xl bg-neutral-50 p-4 text-sm leading-6 text-neutral-600 dark:bg-neutral-900 dark:text-neutral-300"><ShieldCheck size={19} className="mt-0.5 shrink-0" /><p>For your safety, this demo only stores the cardholder name, card brand and last four digits. Never enter your full card number, expiry or CVV here.</p></div>{paymentFormOpen && <form onSubmit={savePayment} className="mt-5 rounded-xl border border-neutral-200 p-4 sm:p-5 dark:border-neutral-800"><div className="grid gap-4 sm:grid-cols-3"><Field label="Cardholder name"><input className="field" required value={paymentDraft.holder} onChange={(e) => setPaymentDraft({ ...paymentDraft, holder: e.target.value })} /></Field><Field label="Payment brand"><select className="field" value={paymentDraft.brand} onChange={(e) => setPaymentDraft({ ...paymentDraft, brand: e.target.value })}><option>Visa</option><option>Mastercard</option><option>RuPay</option><option>UPI</option><option>Other</option></select></Field><Field label="Last four digits / UPI label"><input className="field" required minLength={4} maxLength={4} value={paymentDraft.last4} onChange={(e) => setPaymentDraft({ ...paymentDraft, last4: e.target.value.replace(/\s/g, "").slice(0, 4) })} placeholder="1234" /></Field></div><div className="mt-4 flex gap-3"><Button type="submit">SAVE METHOD</Button><Button type="button" variant="outline" onClick={() => setPaymentFormOpen(false)}>CANCEL</Button></div></form>}<div className="mt-6 grid gap-4 md:grid-cols-2">{payments.map((payment) => <article key={payment.id} className="rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"><div className="flex items-start justify-between"><span className="flex h-11 w-14 items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-900"><CreditCard size={22} /></span>{payment.isDefault && <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide dark:bg-neutral-900">Default</span>}</div><p className="mt-5 font-semibold">{payment.brand} ···· {payment.last4}</p><p className="mt-1 text-sm text-neutral-500">{payment.holder}</p><div className="mt-5 flex gap-4 border-t border-neutral-100 pt-4 dark:border-neutral-800">{!payment.isDefault && <button type="button" onClick={() => setDefaultPayment(payment.id)} className="text-xs font-medium underline underline-offset-4">Set as default</button>}<button type="button" onClick={() => { persistPayments(payments.filter((item) => item.id !== payment.id)); toast.success("Payment method removed"); }} className="inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={13} /> Remove</button></div></article>)}{!payments.length && !paymentFormOpen && <EmptyState icon={CreditCard} title="No payment methods saved" text="Add a payment label for your own reference. Actual payments should be handled by a secure payment provider." action="ADD PAYMENT METHOD" onAction={() => setPaymentFormOpen(true)} />}</div></section>}
+          {activeTab === "payments" && <section className="rounded-none border border-border p-5 sm:p-8"><div className="flex flex-wrap items-start justify-between gap-4"><SectionHeading title="Payment methods" subtitle="Keep a note of your preferred payment method. No full card details are stored here." /><Button onClick={() => setPaymentFormOpen(true)}><Plus size={17} /> Add method</Button></div><div className="mt-5 flex items-start gap-3 rounded-none bg-secondary p-4 text-sm leading-6 text-muted-foreground"><ShieldCheck size={19} className="mt-0.5 shrink-0" /><p>For your safety, we only store the cardholder name, card brand and last four digits. Never enter your full card number, expiry or CVV here.</p></div>{paymentFormOpen && <form onSubmit={savePayment} className="mt-5 rounded-none border border-border p-4 sm:p-5"><div className="grid gap-4 sm:grid-cols-3"><Field label="Cardholder name"><input className="field" required value={paymentDraft.holder} onChange={(e) => setPaymentDraft({ ...paymentDraft, holder: e.target.value })} /></Field><Field label="Payment brand"><select className="field" value={paymentDraft.brand} onChange={(e) => setPaymentDraft({ ...paymentDraft, brand: e.target.value })}><option>Visa</option><option>Mastercard</option><option>RuPay</option><option>UPI</option><option>Other</option></select></Field><Field label="Last four digits / UPI label"><input className="field" required minLength={4} maxLength={4} value={paymentDraft.last4} onChange={(e) => setPaymentDraft({ ...paymentDraft, last4: e.target.value.replace(/\s/g, "").slice(0, 4) })} placeholder="1234" /></Field></div><div className="mt-4 flex gap-3"><Button type="submit">Save method</Button><Button type="button" variant="outline" onClick={() => setPaymentFormOpen(false)}>Cancel</Button></div></form>}<div className="mt-6 grid gap-4 md:grid-cols-2">{payments.map((payment) => <article key={payment.id} className="rounded-none border border-border p-5"><div className="flex items-start justify-between"><span className="flex h-11 w-14 items-center justify-center rounded-none bg-secondary"><CreditCard size={22} /></span>{payment.isDefault && <span className="bg-secondary px-2.5 py-1 text-xs font-semibold">Default</span>}</div><p className="mt-5 font-semibold">{payment.brand} ending {payment.last4}</p><p className="mt-1 text-sm text-muted-foreground">{payment.holder}</p><div className="mt-5 flex gap-4 border-t border-border pt-4">{!payment.isDefault && <button type="button" onClick={() => setDefaultPayment(payment.id)} className="text-xs font-medium underline underline-offset-4">Set as default</button>}<button type="button" onClick={() => { persistPayments(payments.filter((item) => item.id !== payment.id)); toast.success("Payment method removed"); }} className="inline-flex items-center gap-1 text-xs text-destructive"><Trash2 size={13} /> Remove</button></div></article>)}{!payments.length && !paymentFormOpen && <EmptyState icon={CreditCard} title="No payment methods saved" text="Add a payment label for your own reference. Actual payments should be handled by a secure payment provider." action="Add payment method" onAction={() => setPaymentFormOpen(true)} />}</div></section>}
 
-          {activeTab === "wishlist" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><SectionHeading eyebrow="SAVED FOR LATER" title={`Your wishlist (${wishlistItems.length})`} subtitle="All the pieces you’ve saved while browsing YEARTH." />{wishlistItems.length ? <div className="mt-6"><ProductGrid items={wishlistItems} /></div> : <EmptyState icon={Heart} title="Nothing saved just yet" text="When a product catches your eye, save it and it will show up here." action="EXPLORE THE COLLECTION" onAction={() => { window.location.href = "/shop"; }} />}</section>}
+          {activeTab === "wishlist" && <section className="rounded-none border border-border p-5 sm:p-8"><SectionHeading title={`Your wishlist (${wishlistItems.length})`} subtitle="All the pieces you’ve saved while browsing YEARTH." />{wishlistItems.length ? <div className="mt-6"><ProductGrid items={wishlistItems} /></div> : <EmptyState icon={Heart} title="Nothing saved just yet" text="When a product catches your eye, save it and it will show up here." action="Shop all tees" onAction={() => { window.location.href = "/shop"; }} />}</section>}
 
-          {activeTab === "security" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><SectionHeading eyebrow="KEEP IT PROTECTED" title="Security & sign-in" subtitle="A few ways to keep your account details safe." /><div className="mt-6 divide-y divide-neutral-200 dark:divide-neutral-800">{[{ title: "Account session", desc: `Signed in as ${user?.email ?? "your YEARTH account"}.`, icon: UserRound }, { title: "Password & authentication", desc: "Your sign-in session is managed by Supabase Auth. Use the password reset flow on the sign-in page to change a forgotten password.", icon: ShieldCheck }, { title: "Personal data", desc: "Your profile, addresses and preferences are stored in your signed-in Supabase account. Payment labels remain local to this browser.", icon: Settings2 }].map(({ title, desc, icon: Icon }) => <div key={title} className="flex gap-4 py-5"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-900"><Icon size={19} /></span><div><h3 className="font-semibold">{title}</h3><p className="mt-1 max-w-2xl text-sm leading-6 text-neutral-500">{desc}</p></div></div>)}</div><Button variant="outline" className="mt-4" onClick={() => void signOut()}><LogOut size={16} /> Sign out</Button></section>}
+          {activeTab === "security" && <section className="rounded-none border border-border p-5 sm:p-8"><SectionHeading title="Security & sign-in" subtitle="A few ways to keep your account details safe." /><div className="mt-6 divide-y divide-border">{[{ title: "Account session", desc: `Signed in as ${user?.email ?? "your YEARTH account"}.`, icon: UserRound }, { title: "Password & authentication", desc: "To change your password, use “Forgot password?” on the log-in page.", icon: ShieldCheck }, { title: "Personal data", desc: "Your profile, addresses and preferences are saved to your account. Payment labels stay in this browser.", icon: Settings2 }].map(({ title, desc, icon: Icon }) => <div key={title} className="flex gap-4 py-5"><span className="flex h-10 w-10 shrink-0 items-center justify-center bg-secondary"><Icon size={19} /></span><div><h3 className="font-semibold">{title}</h3><p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">{desc}</p></div></div>)}</div><Button variant="outline" className="mt-4" onClick={() => void signOut()}><LogOut size={16} /> Sign out</Button></section>}
 
-          {activeTab === "preferences" && <section className="rounded-2xl border border-neutral-200 p-5 sm:p-8 dark:border-neutral-800"><SectionHeading eyebrow="MAKE IT YOURS" title="Account preferences" subtitle="Choose which updates you want to receive. Preferences are saved to your account." /><div className="mt-6 divide-y divide-neutral-200 dark:divide-neutral-800">{[{ title: "Product news & offers", desc: "Occasional updates about new drops and collections.", value: newsletter, change: (v: boolean) => { void savePreferences(v, orderUpdates); }, icon: Bell }, { title: "Order updates", desc: "Keep order and delivery updates enabled for this demo storefront.", value: orderUpdates, change: (v: boolean) => { void savePreferences(newsletter, v); }, icon: Package }].map(({ title, desc, value, change, icon: Icon }) => <div key={title} className="flex items-center gap-4 py-5"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-900"><Icon size={18} /></span><div className="flex-1"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-neutral-500">{desc}</p></div><button type="button" role="switch" aria-checked={value} onClick={() => change(!value)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${value ? "bg-neutral-950 dark:bg-white" : "bg-neutral-300 dark:bg-neutral-700"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${value ? "left-6 dark:bg-neutral-950" : "left-1"}`} /></button></div>)}</div></section>}
+          {activeTab === "preferences" && <section className="rounded-none border border-border p-5 sm:p-8"><SectionHeading title="Account preferences" subtitle="Choose which updates you want to receive. Preferences are saved to your account." /><div className="mt-6 divide-y divide-border">{[{ title: "Product news & offers", desc: "Occasional updates about new drops and collections.", value: newsletter, change: (v: boolean) => { void savePreferences(v, orderUpdates); }, icon: Bell }, { title: "Order updates", desc: "Updates about your orders and deliveries.", value: orderUpdates, change: (v: boolean) => { void savePreferences(newsletter, v); }, icon: Package }].map(({ title, desc, value, change, icon: Icon }) => <div key={title} className="flex items-center gap-4 py-5"><span className="flex h-10 w-10 shrink-0 items-center justify-center bg-secondary"><Icon size={18} /></span><div className="flex-1"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{desc}</p></div><button type="button" role="switch" aria-label={title} aria-checked={value} onClick={() => change(!value)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${value ? "bg-primary" : "bg-input"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-background transition ${value ? "left-6" : "left-1"}`} /></button></div>)}</div></section>}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -387,13 +389,13 @@ function PhoneVerificationNote({ phone }: { phone: string }) {
   });
   const s = status.data;
   if (!s?.enabled || !s.hasPhone) return null;
-  if (s.verified) return <p className="inline-flex items-center gap-1 text-xs text-emerald-700 sm:col-span-2 dark:text-emerald-400"><Check size={14} /> Mobile number verified</p>;
-  if (!s.supported) return <p className="text-xs text-neutral-500 sm:col-span-2">SMS verification is currently available for Indian (+91) mobile numbers only.</p>;
-  return <p className="text-xs text-neutral-500 sm:col-span-2">Mobile number not verified. <Link to="/verify-phone" search={{ next: "/account" }} className="font-medium underline underline-offset-4">Verify now</Link></p>;
+  if (s.verified) return <p className="inline-flex items-center gap-1 text-xs text-success sm:col-span-2"><Check size={14} /> Mobile number verified</p>;
+  if (!s.supported) return <p className="text-xs text-muted-foreground sm:col-span-2">SMS verification is currently available for Indian (+91) mobile numbers only.</p>;
+  return <p className="text-xs text-muted-foreground sm:col-span-2">Mobile number not verified. <Link to="/verify-phone" search={{ next: "/account" }} className="font-medium underline underline-offset-4">Verify now</Link></p>;
 }
 
-function SectionHeading({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
-  return <div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-neutral-500">{eyebrow}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500">{subtitle}</p></div>;
+function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return <div><h2>{title}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{subtitle}</p></div>;
 }
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -401,45 +403,60 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function EmptyState({ icon: Icon, title, text, action, onAction }: { icon: ComponentType<{ size?: number; strokeWidth?: number }>; title: string; text: string; action: string; onAction: () => void }) {
-  return <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 px-5 py-8 text-center dark:border-neutral-700 md:col-span-2"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-900"><Icon size={22} strokeWidth={1.6} /></span><h3 className="mt-4 font-semibold">{title}</h3><p className="mt-2 max-w-md text-sm leading-6 text-neutral-500">{text}</p><Button type="button" variant="outline" className="mt-4" onClick={onAction}>{action} <ArrowRight size={15} /></Button></div>;
+  return <div className="flex min-h-48 flex-col items-center justify-center rounded-none border border-dashed border-input px-5 py-8 text-center md:col-span-2"><span className="flex h-12 w-12 items-center justify-center bg-secondary"><Icon size={22} strokeWidth={1.6} /></span><h3 className="mt-4 font-semibold">{title}</h3><p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{text}</p><Button type="button" variant="outline" className="mt-4" onClick={onAction}>{action} <ArrowRight size={15} /></Button></div>;
 }
 export function AboutPage() {
+  useStore(); // draws again when the catalogue arrives
+  const weights = products.flatMap((p) => teeFacts(p).gsm ?? []);
+  const cloth = weights.length
+    ? `${Math.min(...weights)} to ${Math.max(...weights)} GSM`
+    : "240 GSM premium";
   return (
     <>
-      <section className="about-campaign">
-        <img src={campaign} alt="YEARTH premium oversized black cotton t-shirt" />
-        <div className="container">
-          <span className="eyebrow">LESS NOISE. MORE YOU.</span>
-          <h1>THE YEARTH STORE</h1>
-          <p>Everyday clothes. A little more considered.</p>
-        </div>
+      <section className="about-hero container">
+        <h1>Good clothes don’t need to shout.</h1>
+        <LineStage
+          className="about-stage"
+          label="Move between night and day"
+          night={
+            <img
+              className="line-picture"
+              src={frontNight}
+              alt="The Dark Matter tee from the front: black, with one small emblem on the chest"
+              width={1200}
+              height={1500}
+              draggable={false}
+            />
+          }
+          day={
+            <img
+              className="line-picture"
+              src={frontDay}
+              alt="The Solar Drift 1994 tee from the front: sun-faded charcoal, with half a sun on the chest"
+              width={1200}
+              height={1500}
+              draggable={false}
+            />
+          }
+        />
       </section>
-      <section className="container editorial-copy">
-        <span className="eyebrow">THE EVERYDAY, REDEFINED</span>
-        <h2>
-          Good clothes don’t need
-          <br />
-          to shout.
-        </h2>
+      <section className="container about-copy">
         <p>
           We believe in the pieces you reach for again and again. A considered fit. A substantial
           feel. Colours that work with your life, not against it.
         </p>
         <p>
-          Our oversized tees are made with 240 GSM premium cotton, with room to move and comfort
-          that stays with you. Clean streetwear, without the excess.
+          Our tees are made with {cloth} cotton, with room to move and comfort that stays with you.
+          Most keep the front quiet and let the back do the talking.
         </p>
         <Button size="lg" asChild>
-          <Link to="/shop">
-            FIND YOUR EVERYDAY <ArrowRight />
-          </Link>
+          <Link to="/shop">Shop all tees</Link>
         </Button>
       </section>
-      <div className="benefit-band">
-        <div className="container">
-          <Benefits />
-        </div>
-      </div>
+      <section className="about-line" data-light="dusk">
+        <p>Less noise. More you.</p>
+        <Benefits />
+      </section>
     </>
   );
 }
@@ -450,20 +467,15 @@ export function ContactPage() {
     [error, setError] = useState("");
   return (
     <section className="container standard-page contact-page">
-      <Breadcrumb name="Contact" />
-      <span className="eyebrow">LET’S TALK</span>
-      <h1>We’re here for you.</h1>
+      <h1>Talk to us</h1>
       <p className="page-subtitle">A question about fit, an order, or just saying hello?</p>
       <div className="contact-layout">
         <div>
-          <h2>A little help goes a long way.</h2>
+          <h2>Quick answers first</h2>
           <p>Find answers about delivery, sizing and returns in our help centre.</p>
           <Link className="text-link" to="/help">
-            VISIT HELP CENTRE <ArrowRight size={16} />
+            Open the help centre
           </Link>
-          <p className="info-note">
-            Contact form for store support and order questions.
-          </p>
         </div>
         {sent ? (
           <div className="contact-success">
@@ -515,8 +527,7 @@ export function ContactPage() {
             <textarea id="contact-message" name="message" className="field" required minLength={10} maxLength={4000} rows={5} />
             {error && <p className="field-error" role="alert">{error}</p>}
             <Button type="submit" size="lg" disabled={busy}>
-              {busy ? "SENDING…" : "SEND MESSAGE"}
-              <ArrowRight />
+              {busy ? "Sending…" : "Send message"}
             </Button>
           </form>
         )}
@@ -524,90 +535,11 @@ export function ContactPage() {
     </section>
   );
 }
-const policyContent: Record<string, { title: string; intro: string; sections: string[][] }> = {
-  "shipping-returns": {
-    title: "Shipping & Returns",
-    intro: "Everyday essentials, delivered to your door.",
-    sections: [
-      [
-        "Delivery",
-        "Pan India delivery. Orders ship in 1–2 days. Delivery times vary by destination.",
-      ],
-      [
-        "Shipping charges",
-        "Free shipping on orders above ₹999. Standard shipping is ₹79 for other orders.",
-      ],
-      [
-        "Returns & exchanges",
-        "7 days easy returns and exchanges. Contact support with your order number. Items should be unworn and in original condition.",
-      ],
-    ],
-  },
-  privacy: {
-    title: "Privacy Policy",
-    intro: "Your privacy matters.",
-    sections: [
-      [
-        "Stored preferences",
-        "We save your shopping bag, wishlist, account name and order details in this browser to keep your experience consistent.",
-      ],
-      [
-        "Payments",
-        "Payment information is handled securely by our payment provider. Never enter sensitive card details in an unverified environment.",
-      ],
-      [
-        "Your choices",
-        "You can remove locally saved browsing data using the control below.",
-      ],
-    ],
-  },
-  terms: {
-    title: "Terms & Conditions",
-    intro: "A considered shopping experience.",
-    sections: [
-      [
-        "Store operations",
-        "This store provides real product listings, pricing and order management for the YEARTH storefront.",
-      ],
-      [
-        "Prices & shipping",
-        "Prices are in Indian Rupees. Shipping and discount amounts are shown at checkout before order confirmation.",
-      ],
-      [
-        "Order confirmation",
-        "Orders are confirmed only after payment and fulfilment details are reviewed and accepted.",
-      ],
-    ],
-  },
-  help: {
-    title: "How can we help?",
-    intro: "A few answers for your everyday essentials.",
-    sections: [
-      [
-        "Which size should I choose?",
-        "Choose your usual size for our signature oversized fit. Open the size guide on any product page to compare measurements.",
-      ],
-      [
-        "When will my order ship?",
-        "Orders ship in 1–2 days. We deliver across India.",
-      ],
-      [
-        "Can I return my order?",
-        "We offer 7 days easy returns and exchanges. Please contact our team with your order details.",
-      ],
-      [
-        "How can I track an order?",
-        "Go to My Orders and choose Track Order for a shipped order. Tracking information is updated as your parcel moves through fulfilment.",
-      ],
-    ],
-  },
-};
 export function InformationPage({ type }: { type: string }) {
   const content = policyContent[type] ?? policyContent["help"];
   if (!content) return null;
   return (
     <section className="container standard-page policy-page">
-      <Breadcrumb name={content.title} />
       <h1>{content.title}</h1>
       <p className="page-subtitle">{content.intro}</p>
       {content.sections.map(([title, text]) => (
@@ -621,7 +553,7 @@ export function InformationPage({ type }: { type: string }) {
           variant="outline"
           onClick={() => {
             // Browser copies only; data saved to a signed-in account stays in the account.
-            for (const key of ["yearth-store-v1", "yearth-store-v2", "yearth-address", "yearth-account-payments"])
+            for (const key of ["yearth-store-v1", "yearth-store-v2", "yearth-address", "yearth-account-payments", "yearth-light"])
               localStorage.removeItem(key);
             sessionStorage.removeItem("yearth-checkout");
             window.location.reload();
@@ -631,7 +563,7 @@ export function InformationPage({ type }: { type: string }) {
         </Button>
       )}
       <Link className="text-link" to="/contact">
-        Contact us <ArrowRight size={16} />
+        Contact us
       </Link>
     </section>
   );

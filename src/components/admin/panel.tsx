@@ -38,15 +38,15 @@ export function AdminPanel() {
     catch (error) { toast.error(error instanceof Error ? error.message : 'Unable to save'); return false; }
     finally { setSaving(false); }
   }
-  if (!ready) return <section className="container py-16">Loading…</section>;
-  if (!user) return <section className="container py-16 space-y-4"><h1>Store administration</h1><Button asChild><Link to="/login" search={{ next: "/admin" }}>Sign in</Link></Button></section>;
-  if (query.isPending) return <section className="container py-16">Checking admin access…</section>;
-  if (query.isError || !query.data) return <section className="container py-16 space-y-4"><h1>Admin access required</h1><p>This account cannot access store administration.</p><Button onClick={() => void signOut()}>Sign out</Button><Button variant="outline" asChild><Link to="/login" search={{ next: "/admin" }}>Sign in</Link></Button></section>;
+  if (!ready) return <section className="admin-page container py-16">Loading…</section>;
+  if (!user) return <section className="admin-page container py-16 space-y-4"><h1>Store administration</h1><Button asChild><Link to="/login" search={{ next: "/admin" }}>Sign in</Link></Button></section>;
+  if (query.isPending) return <section className="admin-page container py-16">Checking admin access…</section>;
+  if (query.isError || !query.data) return <section className="admin-page container py-16 space-y-4"><h1>Admin access required</h1><p>This account cannot access store administration.</p><Button onClick={() => void signOut()}>Sign out</Button><Button variant="outline" asChild><Link to="/login" search={{ next: "/admin" }}>Sign in</Link></Button></section>;
   const data = query.data;
   const live = data.orders.filter(o => o.status !== 'Cancelled');
   const revenue = live.reduce((n, o) => n + o.total, 0);
   const lowStock = data.variants.filter(v => v.stock <= 3);
-  return <section className="container py-10 space-y-8">
+  return <section className="admin-page container py-10 space-y-8">
     <header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-muted-foreground flex items-center gap-2"><ShieldCheck size={16}/> {data.settings?.store_name ?? 'THE YEARTH STORE'}</p><h1>Store administration</h1></div><div className="flex gap-2"><Button size="icon" variant="outline" aria-label="Refresh records" title="Refresh records" onClick={() => void query.refetch()}><RefreshCw/></Button><Button variant="outline" onClick={() => void signOut()}>Sign out</Button></div></header>
     <nav aria-label="Admin sections" className="flex flex-wrap gap-2 border-b border-border pb-4">{sections.map(name => <Button key={name} variant={section === name ? 'default' : 'ghost'} onClick={() => setSection(name)}>{name}</Button>)}</nav>
     {section === 'Dashboard' && <div className="space-y-8">

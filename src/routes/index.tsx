@@ -1,130 +1,107 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Benefits, ProductGrid, SectionHeading, TrustStrip } from "@/components/store/shared";
-import { products, pageHead } from "@/lib/store/catalogue";
+import { CatalogueStatus, ProductGrid, SectionHeading } from "@/components/store/shared";
+import { Hero, heroPreloads } from "@/components/store/home/hero";
+import { Pairs } from "@/components/store/home/pairs";
+import { Weights } from "@/components/store/home/weights";
+import { money, pageHead, products, shopSettings } from "@/lib/store/catalogue";
+import { policyContent } from "@/lib/store/policies";
+import { designPairs, inWords } from "@/lib/store/tees";
 import { useStore } from "@/lib/store/state";
-import campaign from "@/assets/campaign.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
+  head: () => ({
+    ...pageHead(
       "Premium Oversized T-Shirts",
-      "Discover THE YEARTH STORE. 240 GSM premium cotton oversized t-shirts, clean streetwear and everyday essentials. Free shipping above ₹999.",
+      "Discover THE YEARTH STORE. Heavyweight oversized cotton t-shirts with large back prints, clean streetwear and everyday essentials. Free shipping above ₹999.",
     ),
+    links: heroPreloads.map((image) => ({ rel: "preload", as: "image", ...image })),
+  }),
   component: Home,
 });
 
-const slides = [
-  {
-    eyebrow: "PREMIUM OVERSIZED",
-    heading: "T-SHIRTS",
-    line: "240 GSM premium cotton.",
-    copy: "Oversized fit. Everyday comfort.",
-  },
-  {
-    eyebrow: "MADE FOR YOUR EVERYDAY",
-    heading: "ESSENTIALS",
-    line: "Considered colours. Clean lines.",
-    copy: "Your wardrobe, simplified.",
-  },
-  {
-    eyebrow: "YOUR FIT. YOUR WAY.",
-    heading: "OVERSIZED",
-    line: "A little room to be yourself.",
-    copy: "Premium comfort. No compromises.",
-  },
-];
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function Home() {
   // Subscribe to StoreProvider so this page rerenders when the async catalogue arrives.
   const store = useStore();
-  const [slide, setSlide] = useState(0);
-  const current = slides[slide] ?? slides[0]!;
+  const pairs = designPairs();
+  const featured = pairs.length
+    ? pairs.slice(0, 4).flatMap(({ night, day }) => [night, day])
+    : products.slice(0, 8);
+  const facts = [
+    ["Cash on Delivery", "Pay when your order reaches your door."],
+    [
+      "Free shipping",
+      `On orders above ${money(shopSettings.freeShippingThreshold)}, anywhere in India.`,
+    ],
+    ["7 days", "Easy returns and exchanges on unworn pieces."],
+  ] as const;
 
   return (
     <>
-      <section className={`hero campaign-slide-${slide}`} aria-label="Latest campaigns">
-        <img
-          className="hero-image"
-          src={campaign}
-          alt="Model wearing a premium black oversized YEARTH cotton t-shirt"
-          width={1536}
-          height={1024}
-          fetchPriority="high"
-        />
-        <Button
-          className="hero-prev"
-          variant="ghost"
-          size="icon"
-          aria-label="Previous campaign"
-          onClick={() => setSlide((slide + 2) % slides.length)}
+      <Hero />
+      <section className="container home-tees">
+        <SectionHeading
+          title={
+            pairs.length ? `${sentence(inWords(pairs.length))} designs, made twice` : "In the shop"
+          }
+          link={!pairs.length}
         >
-          <ChevronLeft />
-        </Button>
-        <div className="container">
-          <div className="hero-content" aria-live="polite">
-            <span className="eyebrow">{current.eyebrow}</span>
-            <h1>{current.heading}</h1>
-            <div className="hero-rule" />
-            <p className="hero-copy">
-              {current.line}
-              <br />
-              {current.copy}
-            </p>
-            <Button size="lg" asChild>
-              <Link to="/collections/$slug" params={{ slug: "t-shirts" }}>
-                SHOP COLLECTION <ArrowRight />
-              </Link>
-            </Button>
-            <div className="hero-indices">
-              {slides.map((s, i) => (
-                <Button
-                  variant="ghost"
-                  key={s.heading}
-                  aria-label={`Campaign ${i + 1}`}
-                  aria-pressed={i === slide}
-                  onClick={() => setSlide(i)}
-                >
-                  0{i + 1}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <Button
-          className="hero-next"
-          variant="ghost"
-          size="icon"
-          aria-label="Next campaign"
-          onClick={() => setSlide((slide + 1) % slides.length)}
-        >
-          <ChevronRight />
-        </Button>
-        <div className="hero-bottom-label">THE EVERYDAY COLLECTION / 2026</div>
-      </section>
-      <div className="benefit-band">
-        <div className="container">
-          <Benefits />
-        </div>
-      </div>
-      <section className="container home-collection">
-        <SectionHeading title="LATEST COLLECTIONS" />
-        {products.length > 0 ? (
-          <ProductGrid key={store.version} items={products.slice(0, 4)} />
+          {pairs.length > 0 && (
+            <>
+              Every number has a night tee and a day tee.{" "}
+              <span className="for-mouse">
+                Cross a picture with your mouse to see the other side of the shirt.
+              </span>
+            </>
+          )}
+        </SectionHeading>
+        {featured.length > 0 ? (
+          <ProductGrid key={store.version} items={featured} />
         ) : (
-          <p className="info-note" role="status">
-            {!store.catalogueReady
-              ? "Loading products…"
-              : store.catalogueError
-                ? "We couldn't load products right now. Please refresh the page."
-                : "New products are coming soon."}
-          </p>
+          <CatalogueStatus count={8} empty="New tees are coming soon." />
         )}
-        <p className="info-note">Curated essentials for everyday wear.</p>
+        {pairs.length > 0 && (
+          <div className="home-more">
+            <Button size="lg" asChild>
+              <Link to="/shop">See all {products.length} tees</Link>
+            </Button>
+            <Link to="/shop" search={{ light: "night" }} className="text-link">
+              Only night
+            </Link>
+            <Link to="/shop" search={{ light: "day" }} className="text-link">
+              Only day
+            </Link>
+          </div>
+        )}
       </section>
-      <TrustStrip />
+      <Pairs />
+      <Weights />
+      <section className="container home-questions" aria-labelledby="questions-title">
+        <div>
+          <h2 id="questions-title">Before you buy</h2>
+          <dl>
+            {facts.map(([title, text]) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          {policyContent["help"]?.sections.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+          <Link to="/contact" className="text-link">
+            Ask us something else
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,0 +1,581 @@
+/* Grid: pictures stand next to each other with only a thin joint between them */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.75rem, 2.6vw, 2.75rem) var(--joint);
+}
+.tee-card {
+  position: relative;
+  min-width: 0;
+}
+.tee-frame {
+  position: relative;
+  container: tee / inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--sunk);
+}
+.tee-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.tee-picture,
+.tee-under,
+.tee-was {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tee-picture.is-crossing {
+  animation: picture-cross 0.75s calc(var(--i, 0) * 45ms) var(--ease-cross) backwards;
+}
+.tee-under {
+  clip-path: inset(0 var(--r, 100%) 0 var(--l, 0%));
+  transition: clip-path 0.45s var(--ease-out);
+}
+.tee-link[data-cross] .tee-under {
+  transition: clip-path 0.16s ease-out;
+}
+/* The line itself, where the mouse is. */
+.tee-link::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--x, 0%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--bone);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.tee-link[data-cross]:not([data-whole])::after {
+  opacity: 1;
+}
+.tee-link:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--bone);
+}
+.tee-badge,
+.info-badge {
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  background: var(--act);
+  color: var(--act-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.tee-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  pointer-events: none;
+}
+.wish-control {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wish-control svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 1.7;
+  transition: scale var(--medium) var(--ease-out);
+}
+.wish-control[aria-pressed="true"] svg {
+  fill: currentColor;
+  animation: count-in 0.45s var(--ease-out);
+}
+.tee-frame .wish-control {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  color: var(--bone);
+}
+/* Day photographs have a bright sky, so the heart is dark there. */
+.tee-card[data-tee="day"] .wish-control {
+  color: var(--coal);
+}
+@media (hover: hover) {
+  .wish-control:hover svg {
+    scale: 1.15;
+  }
+  .tee-frame .wish-control:not([aria-pressed="true"]) {
+    opacity: 0;
+    transition: opacity var(--fast);
+  }
+  .tee-frame:hover .wish-control,
+  .wish-control:focus-visible {
+    opacity: 1 !important;
+  }
+}
+
+/* Quick add: sizes come out from under the plus */
+.quick-add {
+  position: absolute;
+  /* One pixel past the picture, which clips it: no hairline when sizes are not whole pixels. */
+  inset: auto -1px -1px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.quick-toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  color: var(--ink);
+  pointer-events: auto;
+}
+.quick-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: rotate var(--medium) var(--ease-out);
+}
+.quick-add[data-open] .quick-toggle svg {
+  rotate: 45deg;
+}
+.quick-sizes {
+  display: flex;
+  order: -1;
+  flex: 1;
+  background: var(--ground);
+  clip-path: inset(0 0 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path var(--medium) var(--ease-cross),
+    visibility 0s var(--medium);
+}
+.quick-add[data-open] .quick-sizes {
+  clip-path: inset(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition: clip-path var(--medium) var(--ease-cross);
+}
+.quick-sizes button {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  transition:
+    background-color var(--fast),
+    color var(--fast);
+}
+.quick-sizes button:disabled {
+  color: var(--soft);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .quick-sizes button:not(:disabled):hover {
+    background: var(--act);
+    color: var(--act-ink);
+  }
+}
+
+.tee-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  padding: 0.7rem 0.5rem 0 0;
+}
+.product-name {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price s {
+  margin-left: 0.5rem;
+  color: var(--soft);
+  font-weight: 400;
+}
+.tee-facts,
+.rating {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tee-meta .swatches {
+  grid-column: 1 / -1;
+  margin-top: 0.45rem;
+}
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--edge);
+}
+.tee-meta .swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* List view */
+.list-view {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--joint) clamp(1.5rem, 3vw, 3rem);
+}
+.list-view .tee-card {
+  display: grid;
+  grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+.list-view .product-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 540;
+  font-stretch: 50%;
+  line-height: 1;
+}
+
+.card-skeleton span {
+  display: block;
+  aspect-ratio: 4 / 5;
+}
+.card-skeleton i {
+  display: block;
+  width: 60%;
+  height: 0.9rem;
+  margin-top: 0.75rem;
+}
+.card-skeleton i + i {
+  width: 32%;
+  margin-top: 0.5rem;
+}
+.card-skeleton > *,
+.product-loading .gallery-frame,
+.product-loading .product-info i {
+  background: linear-gradient(90deg, var(--sunk) 40%, var(--raised) 50%, var(--sunk) 60%) 100% 0 /
+    300% 100%;
+  animation: sheen 1.6s linear infinite;
+}
+
+/* Shop */
+.shop-head {
+  padding-block: 1.1rem clamp(1.25rem, 2.4vw, 2.25rem);
+}
+.shop-head h1 {
+  margin-top: clamp(1.75rem, 5vw, 5rem);
+  padding-bottom: 0.13em;
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.84;
+}
+.shop-head > p:last-child {
+  margin-top: 0.5rem;
+  color: var(--soft);
+  font-size: 1.1875rem;
+}
+.shop-bar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--ground);
+  transition: top var(--medium) var(--ease-out);
+}
+body:has(.site-header:not([data-away])) .shop-bar {
+  top: var(--header-h);
+}
+.shop-bar > .container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+}
+.shop-bar-end {
+  display: flex;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+.sort-select.field {
+  width: auto;
+  min-height: 2.75rem;
+  padding-block: 0;
+  background-color: transparent;
+  font-size: 1rem;
+}
+.view-toggle button {
+  display: grid;
+  width: 2.75rem;
+  place-items: center;
+  padding: 0;
+}
+.view-toggle svg {
+  width: 1.1rem;
+}
+.shop-main {
+  padding-bottom: 1rem;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 3.5rem;
+}
+
+/* Filter drawer */
+.filter-drawer {
+  display: flex;
+  flex-direction: column;
+}
+.filter-groups {
+  flex: 1;
+}
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.filter-groups details[open] {
+  padding-bottom: 1rem;
+}
+.filter-groups details[open] > summary {
+  padding-bottom: 0.4rem;
+}
+.filter-foot {
+  position: sticky;
+  bottom: calc(clamp(1.25rem, 3vw, 2.25rem) * -1);
+  flex-shrink: 0;
+  margin-bottom: calc(clamp(1.25rem, 3vw, 2.25rem) * -1);
+  padding-block: 1rem 1.25rem;
+  background: var(--ground);
+}
+.colour-dot {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  border: 1px solid var(--edge);
+}
+.check-list-colours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+}
+/* The swatch is the checkbox. */
+.check-list-colours input {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  appearance: none;
+  border: 1px solid var(--edge);
+  cursor: pointer;
+}
+.check-list-colours input:checked {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.check-list-colours input:checked + span {
+  font-weight: 600;
+}
+.size-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+}
+.size-row button {
+  position: relative;
+  height: 3.25rem;
+  margin-right: -1px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: linear-gradient(var(--act), var(--act)) 0 0 / 0 100% no-repeat;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transition:
+    background-size var(--medium) var(--ease-cross),
+    color var(--fast) 0.08s;
+}
+.size-row button:last-child {
+  margin-right: 0;
+}
+.size-row button[aria-pressed="true"] {
+  z-index: 1;
+  background-size: 100% 100%;
+  color: var(--act-ink);
+}
+.size-row button:disabled {
+  color: var(--soft);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.size-row[data-error] button {
+  border-color: var(--bad);
+}
+@media (hover: hover) {
+  .size-row button:not(:disabled, [aria-pressed="true"]):hover {
+    z-index: 1;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+}
+.price-range {
+  width: 100%;
+  height: 2.5rem;
+}
+
+/* Collections */
+.light-doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.light-door {
+  position: relative;
+  display: block;
+  height: clamp(28rem, 78svh, 52rem);
+  overflow: hidden;
+  background: var(--ground);
+}
+.light-door img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: scale 1.2s var(--ease-out);
+}
+.light-door > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 1.25rem var(--gutter) 1.5rem;
+  background: var(--ground);
+}
+.light-door b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  font-weight: 560;
+  font-stretch: 50%;
+  line-height: 0.86;
+}
+@media (hover: hover) {
+  .light-door:hover img {
+    scale: 1.04;
+  }
+}
+.cloth-colours {
+  padding-top: var(--section);
+}
+.cloth-colours ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0 1.5rem;
+  margin-block: 1.5rem 2rem;
+}
+.cloth-colours li a {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.cloth-colours li i {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  transition: width var(--medium) var(--ease-cross);
+}
+.cloth-colours li small {
+  margin-left: auto;
+  color: var(--soft);
+}
+@media (hover: hover) {
+  .cloth-colours li a:hover i {
+    width: 5rem;
+  }
+}
+
+@media (max-width: 1279px) {
+  .product-grid:not(.list-view) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-tees .product-grid,
+  .related .product-grid,
+  .shop-main .product-grid:not(.list-view) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .home-tees .product-grid,
+  .related .product-grid,
+  .shop-main .product-grid:not(.list-view),
+  .product-grid:not(.list-view) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shop-bar > .container {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .shop-bar .container > * {
+    flex-shrink: 0;
+  }
+  .list-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .product-grid {
+    row-gap: 1.6rem;
+  }
+  .tee-meta {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0.4rem;
+  }
+  .product-grid:not(.list-view) .tee-card:nth-child(odd) .tee-meta {
+    padding-left: 0;
+  }
+  .list-view {
+    row-gap: 0.75rem;
+  }
+  .list-view .tee-card {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+/* On a small picture the sizes take two rows, so each one is wide enough for a thumb. */
+@container tee (max-width: 15rem) {
+  .quick-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .quick-add[data-open] .quick-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 33.34%;
+  }
+}

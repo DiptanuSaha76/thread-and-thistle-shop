@@ -11,30 +11,43 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import displayFont from "@/assets/fonts/saira.woff2?url";
+import textFont from "@/assets/fonts/familjen.woff2?url";
+import { Button } from "@/components/ui/button";
 import { StoreProvider } from "@/lib/store/state";
 import { StoreShell } from "@/components/store/shell";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/lib/auth";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { lightScript } from "@/lib/light";
+
+/** Short messages keep clear of the buy button: bottom left on a desk, under the header on a phone. */
+function Messages() {
+  const phone = useIsMobile();
+  return (
+    <Toaster
+      position={phone ? "top-center" : "bottom-left"}
+      mobileOffset={{ top: "6rem" }}
+      toastOptions={{ className: "store-toast" }}
+    />
+  );
+}
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <section className="lost-page">
+      <p className="lost-word" aria-hidden="true">
+        404
+      </p>
+      <h1>This page doesn’t exist</h1>
+      <p>It may have moved, or the link may be wrong.</p>
+      <Button size="lg" asChild>
+        <Link to="/shop">Shop all tees</Link>
+      </Button>
+      <Link to="/" className="text-link">
+        Go to the homepage
+      </Link>
+    </section>
   );
 }
 
@@ -43,33 +56,22 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
+    <section className="lost-page">
+      <h1>This page didn’t load</h1>
+      <p>Something went wrong on our side. Try again, or go back to the homepage.</p>
+      <Button
+        size="lg"
+        onClick={() => {
+          router.invalidate();
+          reset();
+        }}
+      >
+        Try again
+      </Button>
+      <a href="/" className="text-link">
+        Go to the homepage
+      </a>
+    </section>
   );
 }
 
@@ -90,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#e3e7e5" },
     ],
     links: [
       {
@@ -97,10 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap",
-      },
+      ...[displayFont, textFont].map((href) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+        href,
+      })),
     ],
   }),
   shellComponent: RootShell,
@@ -111,8 +117,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The light is set on this element before React starts, so its attributes may differ.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: lightScript }} />
         <HeadContent />
       </head>
       <body>
@@ -134,7 +142,7 @@ function RootComponent() {
         <StoreShell>
           <Outlet />
         </StoreShell>
-        <Toaster position="bottom-right" />
+        <Messages />
       </StoreProvider>
       </AuthProvider>
     </QueryClientProvider>

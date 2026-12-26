@@ -22,6 +22,13 @@ export const assetByKey: Record<string, string> = {
   "back-off-white": backWhite,
 };
 
+/** Garment measurements in inches for the size at `index` in `sizes`. */
+export const measurements = (index: number) => ({
+  chest: 40 + index * 2,
+  length: 27 + index,
+  shoulder: 20 + index,
+});
+
 export type ShopColour = { name: string; hex: string };
 export type CatalogueSettings = {
   categories: string[];
@@ -70,6 +77,8 @@ export type CatalogueProductRow = {
   category: string | null;
   badge: string | null;
   description: string | null;
+  /** One "Label: value" per line; read by ./tees. */
+  details: string | null;
   compare_at_price: number | null;
 };
 
@@ -121,6 +130,7 @@ export type Product = {
   compareAt?: number | null;
   // `| undefined` is intentional because `hydrateProducts` constructs this property explicitly.
   description?: string | undefined;
+  details?: string | undefined;
 };
 
 export const colourImages: Record<string, string> = {
@@ -161,6 +171,7 @@ export function hydrateProducts(rows: CatalogueProductRow[] = []): Product[] {
         category: r.category || "T-Shirts",
         badge: r.badge ?? undefined,
         description: r.description ?? undefined,
+        details: r.details ?? undefined,
         images: r.images ?? [],
         compareAt: r.compare_at_price,
       };
@@ -180,6 +191,8 @@ export type Address = {
   state: string;
   pincode: string;
 };
+/** A line of a past order, with the name, price and picture recorded when it was placed. */
+export type OrderLine = CartLine & { name?: string; unitPrice?: number; image?: string };
 export type Order = {
   id: string;
   createdAt: string;
@@ -195,7 +208,7 @@ export type Order = {
   /** When the order was marked Shipped / Delivered (recorded by the database; null if not recorded). */
   shippedAt?: string | null;
   deliveredAt?: string | null;
-  items: CartLine[];
+  items: OrderLine[];
   subtotal: number;
   shipping: number;
   discount: number;

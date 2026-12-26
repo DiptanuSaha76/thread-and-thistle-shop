@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Check, ShieldCheck, Wallet, ArrowLeft, ShoppingBag } from "lucide-react";
+import { Check, Wallet, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Summary, Benefits } from "./shared";
@@ -264,23 +264,22 @@ export function CheckoutPage() {
   if (placed)
     return (
       <section className="container confirmation">
-        <div className="confirmation-icon">
-          <Check size={36} />
-        </div>
-        <span className="eyebrow">ORDER CONFIRMED</span>
-        <h1>Good things are on their way.</h1>
-        <p>Order #{placed.id}</p>
+        <span className="confirmation-mark" aria-hidden="true" />
+        <h1>Order placed. Good things are on their way.</h1>
+        <p>
+          <b>Order #{placed.id}</b>
+        </p>
         <p>We have received your order and will update you as it ships.</p>
         <div className="confirmation-summary">
           <span>{placed.items.reduce((n, l) => n + l.quantity, 0)} items</span>
           <b>{money(placed.total)}</b>
           <span>
-            {placed.shippingAddress?.fullName} · {placed.shippingAddress?.city}
+            {placed.shippingAddress?.fullName}, {placed.shippingAddress?.city}
           </span>
         </div>
         <Button size="lg" asChild>
           <Link to="/orders">
-            VIEW MY ORDERS <ArrowRight />
+            View my orders
           </Link>
         </Button>
         <Link className="text-link" to="/shop">
@@ -297,18 +296,18 @@ export function CheckoutPage() {
   if (!store.cart.length)
     return (
       <section className="container empty-state">
-        <ShoppingBag size={44} />
+        <span className="empty-mark" aria-hidden="true" />
         <h1>Your bag is empty</h1>
-        <p>Add your favourites before checking out.</p>
+        <p>Add a tee before checking out.</p>
         <Button asChild>
-          <Link to="/shop">Shop the collection</Link>
+          <Link to="/shop">Shop all tees</Link>
         </Button>
       </section>
     );
   return (
     <section className="container standard-page checkout-page">
       <div className="checkout-progress" aria-label="Checkout progress">
-        {["Cart", "Shipping", "Payment", "Review"].map((label, i) => (
+        {["Bag", "Delivery", "Payment", "Review"].map((label, i) => (
           <div
             key={label}
             className={i === step ? "active" : i < step ? "complete" : ""}
@@ -331,15 +330,14 @@ export function CheckoutPage() {
         ))}
       </div>
       <div className="store-banner">
-        <ShieldCheck size={16} />
-        Secure checkout · review your order before placing it
+        Secure checkout. You can review everything before placing your order.
       </div>
       <div className="checkout-layout">
         <div>
           {step === 1 ? (
             <>
-              <h1>Delivery Information</h1>
-              <p className="page-subtitle">Enter your shipping details</p>
+              <h1>Where should it go?</h1>
+              <p className="page-subtitle">We deliver across India.</p>
               <form
                 id="shipping-form"
                 noValidate
@@ -358,12 +356,12 @@ export function CheckoutPage() {
                       <label htmlFor={key}>
                         {
                           {
-                            fullName: "Full Name",
-                            phone: "Phone Number",
+                            fullName: "Full name",
+                            phone: "Phone number",
                             address: "Address",
                             city: "City",
                             state: "State",
-                            pincode: "Pincode",
+                            pincode: "PIN code",
                           }[key]
                         }{" "}
                         <span aria-hidden="true">*</span>
@@ -420,14 +418,14 @@ export function CheckoutPage() {
                     </div>
                   ),
                 )}
-                <div className="form-wide rounded-lg border border-border p-4 space-y-2">
+                <div className="form-wide pin-panel space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <b>Check delivery availability</b>
                       <p className="text-sm text-muted-foreground">Pickup from PIN {pinQuotes?.pickupPincode ?? "799120"}. Check serviceability before continuing.</p>
                     </div>
                     <Button type="button" variant="outline" disabled={checkingPincode} onClick={() => void checkPincode()}>
-                      {checkingPincode ? "CHECKING…" : "CHECK PINCODE"}
+                      {checkingPincode ? "Checking…" : "Check PIN code"}
                     </Button>
                   </div>
                   {pinError && <p className="field-error" role="status">{pinError}</p>}
@@ -436,7 +434,7 @@ export function CheckoutPage() {
                       <p className="text-sm font-medium">Delivery is serviceable. Available courier quotes:</p>
                       {pinQuotes.couriers.slice(0, 3).map((courier) => (
                         <div key={courier.courierId} className="flex flex-wrap justify-between gap-2 text-sm">
-                          <span>{courier.courierName}{courier.estimatedDays ? ` · ${courier.estimatedDays} days` : ""}</span>
+                          <span>{courier.courierName}{courier.estimatedDays ? `, ${courier.estimatedDays} days` : ""}</span>
                           <b>{courier.rate === null ? "Rate unavailable" : `₹${courier.rate.toFixed(2)}`}</b>
                         </div>
                       ))}
@@ -453,14 +451,14 @@ export function CheckoutPage() {
                   Save this address for future orders
                 </label>
                 <Button size="lg" type="submit" className="full-button form-wide">
-                  CONTINUE TO PAYMENT <ArrowRight />
+                  Continue to payment
                 </Button>
               </form>
             </>
           ) : step === 2 ? (
             <>
-              <h1>Payment Method</h1>
-              <p className="page-subtitle">Choose how you’d like to pay</p>
+              <h1>How will you pay?</h1>
+              <p className="page-subtitle">Pay when your order reaches your door.</p>
               <div className="payment-options">
                 {[["cod", "Cash on Delivery", "Pay at your doorstep", Wallet]].map(([id, label, desc, Icon]) => {
                   const I = Icon as typeof Wallet;
@@ -495,13 +493,13 @@ export function CheckoutPage() {
                 <p>Pay when your order arrives.</p>
               </div>
               <Button size="lg" className="full-button" onClick={next}>
-                REVIEW ORDER <ArrowRight />
+                Review order
               </Button>
             </>
           ) : (
             <>
-              <h1>Review Your Order</h1>
-              <p className="page-subtitle">One last look at your everyday essentials</p>
+              <h1>Check the details</h1>
+              <p className="page-subtitle">Your order is placed when you press the button below.</p>
               <div className="review-address">
                 <h3>Deliver to</h3>
                 <b>{address.fullName}</b>
@@ -526,8 +524,7 @@ export function CheckoutPage() {
                 </Button>
               </div>
               <Button size="lg" className="full-button" disabled={busy} onClick={place}>
-                {busy ? "PLACING ORDER…" : `PLACE ORDER · ${money(t.total)}`}
-                <ArrowRight />
+                {busy ? "Placing order…" : `Place order, ${money(t.total)}`}
               </Button>
               <p className="info-note">
                 Pay when your order arrives.
@@ -550,16 +547,15 @@ export function CheckoutPage() {
               onClick={step === 3 ? place : next}
             >
               {busy
-                ? "PROCESSING…"
+                ? "Placing order…"
                 : step === 1
-                  ? `Proceed to Payment ${money(t.total)}`
+                  ? "Continue to payment"
                   : step === 2
-                    ? `Review Order ${money(t.total)}`
-                    : `Place Order ${money(t.total)}`}
-              <ArrowRight />
+                    ? "Review order"
+                    : `Place order, ${money(t.total)}`}
             </Button>
           </Summary>
-          <Benefits compact />
+          <Benefits />
         </div>
       </div>
     </section>

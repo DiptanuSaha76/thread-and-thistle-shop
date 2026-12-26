@@ -1,4 +1,4 @@
-import { lineKey, products, type CartLine, type Order } from "./catalogue";
+import { assetByKey, lineKey, products, type CartLine, type Order } from "./catalogue";
 import {
   normalizeShipmentStage,
   shipmentStageClass,
@@ -26,7 +26,7 @@ export class CheckoutError extends Error {
 export const ORDER_COLUMNS =
   "id, order_number, created_at, status, subtotal, shipping, discount, total, payment_method, payment_status, " +
   "tracking_number, shipped_at, delivered_at, ship_name, ship_phone, ship_address, ship_city, ship_state, ship_pincode, " +
-  "order_items(product_id, colour, size, quantity)";
+  "order_items(product_id, product_name, colour, size, quantity, unit_price, image_key, image_url)";
 
 /**
  * Order amounts and quantities are stored as text on the live database ("1438"), so the
@@ -59,10 +59,20 @@ export type OrderRow = {
   ship_pincode: string;
   order_items: {
     product_id: string | null;
+    product_name?: string | null;
     colour: string;
     size: string;
     quantity: number | string;
+    unit_price?: number | string | null;
+    image_key?: string | null;
+    image_url?: string | null;
   }[];
+};
+
+/** The picture recorded with the order, for tees that are no longer in the shop. */
+const pictureOf = (item: OrderRow["order_items"][number]): { image?: string } => {
+  const image = item.image_url || (item.image_key ? assetByKey[item.image_key] : undefined);
+  return image ? { image } : {};
 };
 
 const knownStatuses: Order["status"][] = ["Processing", "Shipped", "Delivered", "Cancelled"];
@@ -81,6 +91,9 @@ export const toOrder = (o: OrderRow): Order => {
       colour: i.colour,
       size: i.size,
       quantity: amountFromDb(i.quantity),
+      ...(i.product_name ? { name: i.product_name } : {}),
+      ...(i.unit_price != null ? { unitPrice: amountFromDb(i.unit_price) } : {}),
+      ...pictureOf(i),
     })),
     subtotal: amountFromDb(o.subtotal),
     shipping: amountFromDb(o.shipping),

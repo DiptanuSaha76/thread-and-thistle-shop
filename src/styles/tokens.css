@@ -1,0 +1,556 @@
+@font-face {
+  font-family: "Saira";
+  src: url("../assets/fonts/saira.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 50% 75%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../assets/fonts/familjen.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* The rupee sign lives in separate files of the same typefaces. */
+@font-face {
+  font-family: "Saira Rupee";
+  src: url("../assets/fonts/saira-rupee.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 50% 75%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "Familjen Rupee";
+  src: url("../assets/fonts/familjen-rupee.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
+/*
+ * Light presets. The colours are measured from the product photographs: the sky and the plaster by
+ * day, the Northern State tee at dusk, the wet concrete of the studio by night. Set data-light on
+ * <html> for the whole shop, or on any element to light just that part of the page.
+ */
+:root,
+[data-light="day"] {
+  color-scheme: light;
+  --ground: #e3e7e5;
+  --raised: #f1f3f1;
+  --sunk: #d3d9d6;
+  --ink: #1c1d19;
+  --soft: #525853;
+  --line: #bcc4c0;
+  --edge: #79827d;
+  --act: #5b1522;
+  --act-ink: #f4eddf;
+  --over: #1c1d19;
+  --over-ink: #f4eddf;
+  --sun: #8f5514;
+  --good: #1d6442;
+  --bad: #a3231f;
+  --info: #23508c;
+  --warn: #744700;
+}
+[data-light="dusk"] {
+  color-scheme: dark;
+  --ground: #3b0f19;
+  --raised: #4b1722;
+  --sunk: #2c0912;
+  --ink: #f4ecdd;
+  --soft: #dcbfb5;
+  --line: #70353f;
+  --edge: #b0808a;
+  --act: #d8b06b;
+  --act-ink: #2c0912;
+  --over: #f4ecdd;
+  --over-ink: #2c0912;
+  --sun: #d8b06b;
+  --good: #93d3a8;
+  --bad: #ffb4a8;
+  --info: #b9d0f3;
+  --warn: #f0c779;
+}
+[data-light="night"] {
+  color-scheme: dark;
+  --ground: #1b1c18;
+  --raised: #282923;
+  --sunk: #121310;
+  --ink: #ece5d5;
+  --soft: #b1ab9b;
+  --line: #44453e;
+  --edge: #838276;
+  --act: #ece5d5;
+  --act-ink: #1b1c18;
+  --over: #cfa45b;
+  --over-ink: #1b1c18;
+  --sun: #cfa45b;
+  --good: #8bd2a3;
+  --bad: #ffa294;
+  --info: #adc8f0;
+  --warn: #e9bf6e;
+}
+/* The same colours under the names the shared UI components and the admin panel use. */
+:root,
+[data-light] {
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--raised);
+  --card-foreground: var(--ink);
+  --primary: var(--act);
+  --primary-foreground: var(--act-ink);
+  --secondary: var(--raised);
+  --warm: var(--raised);
+  --surface: var(--raised);
+  --muted: var(--sunk);
+  --muted-foreground: var(--soft);
+  --border: var(--line);
+  --input: var(--edge);
+  --success: var(--good);
+  --warning: var(--warn);
+  --danger: var(--bad);
+}
+:root {
+  /* Fixed: these sit on a photograph or stand for night and day themselves, whatever the light. */
+  --bone: #f4eddf;
+  --coal: #1b1c18;
+  --plaster: #cfc3af;
+
+  --radius: 0px;
+  --gutter: clamp(1rem, 1.9vw, 2rem);
+  --section: clamp(5rem, 10vw, 9.5rem);
+  --header-h: 4rem;
+  --bar-h: 2.125rem;
+  /* The space between pictures in a grid: thin, like a joint between two slabs. */
+  --joint: 4px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cross: cubic-bezier(0.72, 0, 0.16, 1);
+  --fast: 0.18s;
+  --medium: 0.42s;
+  --slow: 0.8s;
+}
+@media (max-width: 767px) {
+  :root {
+    --header-h: 3.5rem;
+    --bar-h: 2rem;
+    --joint: 3px;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    background: var(--ground);
+  }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* A part of the page with its own light also needs its own text colour. */
+  [data-light] {
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+  }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-stretch: 50%;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    line-height: 0.94;
+  }
+  h2 {
+    font-size: clamp(2.375rem, 4.2vw, 4rem);
+    line-height: 0.98;
+  }
+  h3 {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  small {
+    font-size: 0.9375rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--act);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--act);
+    color: var(--act-ink);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+  summary {
+    position: relative;
+    padding: 1.05rem 2.5rem 1.05rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before,
+  summary::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    width: 0.9rem;
+    height: 1.5px;
+    background: currentColor;
+    transition: rotate var(--medium) var(--ease-out);
+  }
+  summary::after {
+    rotate: 90deg;
+  }
+  details[open] > summary::after {
+    rotate: 0deg;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--medium) var(--ease-out),
+      content-visibility var(--medium) allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  details > p,
+  details > dl {
+    max-width: 62ch;
+    padding-bottom: 1.25rem;
+    color: var(--soft);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Links: the underline is a line that crosses the word and comes back from the other side. */
+.text-link,
+.quiet-link {
+  padding: 0;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  color: inherit;
+  font-weight: 600;
+  text-align: left;
+  transition: background-size var(--medium) var(--ease-cross);
+}
+.quiet-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .text-link:hover,
+  .quiet-link:hover {
+    background-size: 0 1.5px;
+    background-position: 100% 100%;
+  }
+}
+.muted,
+.info-note {
+  color: var(--soft);
+}
+.text-success {
+  color: var(--good);
+}
+.field-error {
+  margin-top: 0.4rem;
+  color: var(--bad) !important;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Buttons: a second colour crosses from the left, the way night crosses the page. */
+.btn {
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0 100%;
+  transition:
+    background-size var(--medium) var(--ease-cross),
+    color var(--fast) 0.1s,
+    border-color var(--fast),
+    scale var(--fast);
+}
+.btn:active {
+  scale: 0.98;
+}
+.btn-solid {
+  background-image: linear-gradient(var(--over), var(--over));
+}
+.btn-line {
+  background-image: linear-gradient(var(--ink), var(--ink));
+}
+@media (hover: hover) {
+  .btn-solid:hover {
+    background-size: 100% 100%;
+    color: var(--over-ink);
+  }
+  .btn-line:hover {
+    background-size: 100% 100%;
+    color: var(--ground);
+    border-color: var(--ink);
+  }
+}
+.full-button {
+  width: 100%;
+}
+
+/* A row of choices where one is always on. */
+.choice-row {
+  display: inline-flex;
+  border: 1px solid var(--edge);
+}
+.choice-row > button {
+  min-height: 2.625rem;
+  padding: 0 0.95rem;
+  border: 0;
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 0 100% no-repeat;
+  color: var(--ink);
+  font-size: 1rem;
+  white-space: nowrap;
+  transition:
+    background-size var(--medium) var(--ease-cross),
+    color var(--fast) 0.08s;
+}
+.choice-row > button + button {
+  border-left: 1px solid var(--edge);
+}
+.choice-row > button[aria-pressed="true"] {
+  background-size: 100% 100%;
+  color: var(--ground);
+}
+.choice-row > button:focus-visible {
+  z-index: 1;
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+select.field {
+  appearance: none;
+  padding-right: 2.5rem;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) right 1.2rem center / 0.42rem 0.42rem
+      no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0.8rem center / 0.42rem 0.42rem
+      no-repeat,
+    var(--raised);
+}
+@media (max-width: 420px) {
+  select.field {
+    padding-right: 1.9rem;
+    background-position:
+      right 1rem center,
+      right 0.6rem center,
+      0 0;
+  }
+}
+select.field option {
+  background: var(--raised);
+  color: var(--ink);
+}
+.field:focus,
+.field:focus-visible {
+  border-color: var(--ink);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 1px var(--bad);
+}
+.field::placeholder {
+  color: var(--soft);
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.check-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+.check-row small {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.page-head {
+  padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+.page-head p,
+.page-subtitle {
+  max-width: 52ch;
+  margin-top: 0.9rem;
+  color: var(--soft);
+  font-size: 1.1875rem;
+}
+.standard-page {
+  min-height: 60vh;
+  padding-bottom: var(--section);
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 24rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.empty-state p {
+  max-width: 40ch;
+  margin-bottom: 1rem;
+  color: var(--soft);
+}
+/* Wording that only makes sense with a mouse, or only on a touch screen. */
+.for-touch {
+  display: none;
+}
+@media (hover: none) {
+  .for-mouse {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+}
+
+/* An empty place in the shop is a tee-shaped gap with the line resting in it. */
+.empty-mark {
+  position: relative;
+  width: 6.5rem;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, var(--coal) 50%, var(--plaster) 50%);
+}
+.empty-mark::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem auto -0.75rem 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+/* 404 and errors: the page is split by the line, and the number is lit from both sides. */
+.lost-page {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 78vh;
+  padding: 3rem var(--gutter);
+  text-align: center;
+}
+.lost-word {
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 27vw, 25rem);
+  font-weight: 700;
+  font-stretch: 62%;
+  line-height: 0.82;
+  background: linear-gradient(90deg, var(--ink) 50%, var(--sun) 50%);
+  background-clip: text;
+  color: transparent;
+}

@@ -21,7 +21,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-foreground/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-[#121310]/65 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -31,7 +31,10 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { placement?: "center" | "drawer" }
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+    /** "full" starts at the top left corner and leaves its size to the stylesheet. */
+    placement?: "center" | "drawer" | "full";
+  }
 >(({ className, children, placement = "center", ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
@@ -39,14 +42,16 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         "fixed z-50 grid w-full max-w-lg gap-4 border bg-background p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-        placement === "drawer" ? "right-0 top-0 max-sm:top-auto max-sm:bottom-0" : "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:rounded-lg",
+        placement === "drawer" && "right-0 top-0 max-sm:top-auto max-sm:bottom-0",
+        placement === "center" && "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:rounded-lg",
+        placement === "full" && "left-0 top-0",
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background cursor-pointer transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-        <X className="h-4 w-4" />
+      <DialogPrimitive.Close className="dialog-close absolute right-4 top-4 grid h-11 w-11 cursor-pointer place-items-center">
+        <X className="h-6 w-6" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>

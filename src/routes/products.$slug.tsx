@@ -13,7 +13,7 @@ export const Route = createFileRoute("/products/$slug")({
     pageHead(
       loaderData && "name" in loaderData ? loaderData.name : "Product",
       loaderData && "name" in loaderData
-        ? `${loaderData.name}: premium 240 GSM oversized cotton, ₹${loaderData.price}. Choose your colour and fit at THE YEARTH STORE.`
+        ? `${loaderData.name}: ${loaderData.description ?? "premium oversized cotton."} ₹${loaderData.price} at THE YEARTH STORE.`
         : "This YEARTH product is unavailable.",
     ),
   component: Product,
@@ -25,15 +25,33 @@ function Product() {
   // Re-check the shared array after StoreProvider finishes loading the catalogue.
   const product = products.find((item) => item.slug === data.slug) ?? ("name" in data ? data : undefined);
 
+  if (!product && !store.catalogueReady) {
+    // Same shape as the page that follows, so nothing jumps when the catalogue arrives.
+    return (
+      <div className="product-page product-loading container" role="status">
+        <p className="breadcrumb">Shop</p>
+        <div className="gallery">
+          <div className="gallery-track" data-count="4">
+            {[1, 2, 3, 4].map((n) => (
+              <div className="gallery-frame" key={n} />
+            ))}
+          </div>
+        </div>
+        <div className="product-info">
+          <span className="sr-only">Loading product…</span>
+          {[70, 30, 90, 60].map((width) => (
+            <i key={width} style={{ width: `${width}%` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (!product) {
     return (
       <section className="container empty-state" role="status">
         <h1>
-          {!store.catalogueReady
-            ? "Loading…"
-            : store.catalogueError
-              ? "Products couldn't be loaded"
-              : "Product unavailable"}
+          {store.catalogueError ? "This tee couldn’t be loaded" : "This tee isn’t available"}
         </h1>
         {store.catalogueError && <p>Please refresh the page and try again.</p>}
       </section>

@@ -119,8 +119,6 @@ export function Reviews({ product }: { product: Product }) {
     }
   };
 
-  const loop = [...list, ...list];
-
   return (
     <section className="container reviews-section" aria-labelledby="reviews-heading">
       <div className="reviews-top">
@@ -190,23 +188,21 @@ export function Reviews({ product }: { product: Product }) {
       </div>
 
       {total > 0 && (
-        <div className="review-marquee" aria-label="Customer reviews">
+        <div className="review-row" role="region" aria-label="Customer reviews" tabIndex={0}>
           <div className="review-track">
-            {loop.map((r, i) => (
-              <article className="review-card" key={`${r.id}-${i}`} aria-hidden={i >= total}>
-                <header>
-                  <span className="review-avatar">{r.display_name[0]}</span>
-                  <b>{r.display_name.toUpperCase()}</b>
-                </header>
+            {list.map((r) => (
+              <article className="review-card" key={r.id}>
                 <Stars value={r.rating} />
                 {r.title && <h4>{r.title}</h4>}
                 <p>{r.body}</p>
-                <small className="muted">
+                <small>
+                  <b>{r.display_name}</b>
                   {r.verified_purchase && (
                     <>
-                      <BadgeCheck size={13} /> Verified purchase ·{" "}
+                      , <BadgeCheck size={14} /> verified purchase
                     </>
                   )}
+                  <br />
                   {new Date(r.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </small>
               </article>

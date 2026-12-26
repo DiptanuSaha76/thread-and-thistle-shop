@@ -1,18 +1,10 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Heart, Trash2, ShoppingBag, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Breadcrumb, Quantity, Summary, Benefits, Related } from "./shared";
+import { Benefits, ProductThumb, Quantity, Related, Summary, WishButton } from "./shared";
+import { FreeShipping } from "./bag-drawer";
 import { useStore } from "@/lib/store/state";
-import {
-  products,
-  money,
-  imageFor,
-  lineKey,
-  totals,
-  shopSettings,
-  stock,
-} from "@/lib/store/catalogue";
+import { products, money, lineKey, totals, stock } from "@/lib/store/catalogue";
 import { lineLimit } from "@/lib/store/bag";
 export function CartPage() {
   const store = useStore();
@@ -36,35 +28,27 @@ export function CartPage() {
   return (
     <>
       <section className="container standard-page cart-page">
-        <Breadcrumb name="Your Cart" />
-        <div className="page-title-row">
-          <h1>
-            Your Cart <span>({count} items)</span>
-          </h1>
-          <Link className="text-link" to="/shop">
-            Continue Shopping <ArrowRight size={16} />
-          </Link>
-        </div>
+        <header className="page-head">
+          <h1>Your bag</h1>
+          <p>
+            {count
+              ? `${count} ${count === 1 ? "item" : "items"}, ready when you are.`
+              : "Nothing in here yet."}
+          </p>
+        </header>
         {!store.cart.length ? (
           <div className="empty-state">
-            <ShoppingBag size={48} />
-            <h2>Your cart is empty</h2>
-            <p>Your everyday essentials are waiting.</p>
+            <span className="empty-mark" aria-hidden="true" />
+            <h2>Your bag is empty</h2>
+            <p>Pick a tee, pick a size, and it will show up here.</p>
             <Button size="lg" asChild>
-              <Link to="/shop">
-                Continue Shopping <ArrowRight />
-              </Link>
+              <Link to="/shop">Shop all tees</Link>
             </Button>
           </div>
         ) : (
           <div className="cart-layout">
             <div>
-              <div className="shipping-message">
-                <Truck size={18} />
-                {t.subtotal > shopSettings.freeShippingThreshold
-                  ? "Your order qualifies for free shipping."
-                  : `Add ${money(shopSettings.freeShippingThreshold + 1 - t.subtotal)} more for free shipping.`}
-              </div>
+              <FreeShipping subtotal={t.subtotal} />
               <div className="cart-lines">
                 {store.cart.map((l) => {
                   const p = products.find((p) => p.id === l.productId);
@@ -72,11 +56,8 @@ export function CartPage() {
                   const inStock = stock(p, l.colour, l.size);
                   return (
                     <article className="cart-line" key={lineKey(l)}>
-                      <Link to="/products/$slug" params={{ slug: p.slug }}>
-                        <img
-                          src={imageFor(p, l.colour)}
-                          alt={p.name}
-                        />
+                      <Link to="/products/$slug" params={{ slug: p.slug }} aria-label={p.name}>
+                        <ProductThumb product={p} colour={l.colour} />
                       </Link>
                       <div className="cart-line-info">
                         <Link
@@ -87,14 +68,9 @@ export function CartPage() {
                           {p.name}
                         </Link>
                         <p>
-                          Size: {l.size} <span> / </span> Colour: {l.colour}
+                          {l.colour}, size {l.size}
                         </p>
-                        <b>{money(p.price)}</b>
-                        <Quantity
-                          value={l.quantity}
-                          onChange={(n) => store.quantity(lineKey(l), n)}
-                          max={Math.max(1, lineLimit(inStock))}
-                        />
+                        <p>{money(p.price)} each</p>
                         {l.quantity > inStock && (
                           <p className="field-error" role="status">
                             {inStock === 0
@@ -102,42 +78,48 @@ export function CartPage() {
                               : `Only ${inStock} left in this size. Please reduce the quantity.`}
                           </p>
                         )}
+                        <div className="cart-line-actions">
+                          <Quantity
+                            value={l.quantity}
+                            onChange={(n) => store.quantity(lineKey(l), n)}
+                            max={Math.max(1, lineLimit(inStock))}
+                          />
+                          <WishButton product={p} />
+                          <button
+                            type="button"
+                            className="quiet-link"
+                            aria-label={`Remove ${p.name}`}
+                            onClick={() => store.remove(lineKey(l))}
+                          >
+                            Remove
+                          </button>
+                        </div>
                       </div>
-                      <div className="cart-line-actions">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Remove ${p.name}`}
-                          onClick={() => store.remove(lineKey(l))}
-                        >
-                          <Trash2 />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Wishlist ${p.name}`}
-                          onClick={() => store.wish(p.id)}
-                        >
-                          <Heart className={store.wishlist.includes(p.id) ? "heart-filled" : ""} />
-                        </Button>
-                        <b>{money(p.price * l.quantity)}</b>
-                      </div>
+                      <b className="cart-line-total">{money(p.price * l.quantity)}</b>
                     </article>
                   );
                 })}
               </div>
-              <section className="promo-panel">
-                <h3>Have a promo code?</h3>
-                <p>Offer: YEARTH10 takes 10% off your items.</p>
+              <form
+                className="promo-panel"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void apply();
+                }}
+              >
+                <label htmlFor="promo-code">Promo code</label>
+                <p>YEARTH10 takes 10% off your items.</p>
                 <div className="promo-entry">
                   <input
+                    id="promo-code"
                     className="field"
-                    aria-label="Promo code"
                     placeholder="Enter promo code"
+                    autoCapitalize="characters"
+                    autoComplete="off"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                   />
-                  <Button disabled={busy} onClick={apply}>
+                  <Button type="submit" variant="outline" disabled={busy}>
                     {busy ? "Applying…" : "Apply"}
                   </Button>
                 </div>
@@ -146,28 +128,28 @@ export function CartPage() {
                     {message}
                   </p>
                 )}
-              </section>
+              </form>
             </div>
-            <div>
+            <div className="cart-side">
               <Summary>
                 <Button size="lg" className="full-button" asChild>
-                  <Link to="/checkout">
-                    PROCEED TO CHECKOUT <ArrowRight />
-                  </Link>
+                  <Link to="/checkout">Check out</Link>
                 </Button>
               </Summary>
-              <Benefits compact />
+              <Benefits />
             </div>
           </div>
         )}
       </section>
       <Related />
       {count > 0 && (
-        <div className="mobile-cart-action">
+        <div className="mobile-buy">
+          <span>
+            <b>{money(t.total)}</b>
+            <small>Total</small>
+          </span>
           <Button size="lg" asChild>
-            <Link to="/checkout">
-              Proceed to Checkout · {money(t.total)} <ArrowRight />
-            </Link>
+            <Link to="/checkout">Check out</Link>
           </Button>
         </div>
       )}

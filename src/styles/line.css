@@ -1,0 +1,115 @@
+/* The line: night on its left, day on its right. Used by components/store/line.tsx. */
+.line-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.line-stage a,
+.line-stage button:not(.line-grip) {
+  cursor: pointer;
+}
+.line-day,
+.line-window,
+.line-night,
+.line-rail {
+  position: absolute;
+  inset: 0;
+}
+.line-window {
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform;
+}
+.line-night {
+  will-change: transform;
+}
+.line-rail {
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+.line-stage[data-eased] :is(.line-window, .line-night, .line-rail) {
+  transition: transform 0.6s var(--ease-out);
+}
+.line-edge {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--bone);
+}
+.line-stage[data-end] .line-edge {
+  opacity: 0;
+}
+.line-grip {
+  position: absolute;
+  top: var(--grip-y, 50%);
+  left: 0;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bone);
+  color: var(--coal);
+  cursor: ew-resize !important;
+  pointer-events: auto;
+  translate: -50% -50%;
+  transition:
+    scale var(--medium) var(--ease-out),
+    top 0.6s var(--ease-out);
+}
+.line-grip svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.line-stage[data-dragging] .line-grip {
+  scale: 0.82;
+}
+.line-grip:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .line-grip:hover {
+    scale: 1.08;
+  }
+}
+
+/* When a page opens, night crosses it once and stops halfway. */
+.line-stage[data-intro] .line-window {
+  animation: line-window-in 1.5s 0.1s var(--ease-cross) backwards;
+}
+.line-stage[data-intro] .line-night {
+  animation: line-night-in 1.5s 0.1s var(--ease-cross) backwards;
+}
+.line-stage[data-intro] .line-rail {
+  animation: line-rail-in 1.5s 0.1s var(--ease-cross) backwards;
+}
+@keyframes line-window-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes line-night-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes line-rail-in {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+/* One picture on each side, filling the stage. */
+.line-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}

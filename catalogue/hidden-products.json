@@ -1,0 +1,12 @@
+{
+  "note": "Products hidden by catalogue/upload.mjs. npm run catalogue:undo shows them again.",
+  "hidden_at": "2026-12-26T07:27:46.775Z",
+  "products": [
+    {
+      "id": "95ca1465-a7d6-40dc-999d-28b28ce583fe",
+      "name": "Tshirt Dev",
+      "slug": "black"
+    }
+  ],
+  "finished_at": "2026-12-26T07:27:47.095Z"
+}

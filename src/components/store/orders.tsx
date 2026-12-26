@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Package, Check, Truck, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, Check, Truck, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Modal } from "./shared";
+import { Modal, ProductThumb } from "./shared";
 import { useStore } from "@/lib/store/state";
-import { products, imageFor, money, type Order } from "@/lib/store/catalogue";
+import { products, money, type Order, type OrderLine, type Product } from "@/lib/store/catalogue";
 import { getOrderTracking } from "@/lib/shipping/functions";
 import {
   canCustomerCancelOrder,
@@ -16,6 +16,12 @@ import {
   orderTimeline,
 } from "@/lib/store/orders";
 import { CUSTOMER_ORDER_STATUS_TABS } from "@/lib/shipping/status";
+/** What was paid for a line; today's price only when the order did not record one. */
+const linePrice = (line: OrderLine, product: Product | undefined) => {
+  const each = line.unitPrice ?? product?.price;
+  return each === undefined ? "" : money(each * line.quantity);
+};
+
 export function OrdersPage() {
   const store = useStore(),
     navigate = useNavigate();
@@ -61,7 +67,7 @@ export function OrdersPage() {
             <ArrowLeft />
           </Link>
         </Button>
-        <h1>My Orders</h1>
+        <h1>My orders</h1>
       </div>
       <p className="info-note">
         Orders placed with your signed-in account.
@@ -99,22 +105,17 @@ export function OrdersPage() {
             {o.items.map((l, i) => {
               const p = products.find((p) => p.id === l.productId);
               return (
-                p && (
-                  <div className="order-product" key={i}>
-                    <img
-                      src={imageFor(p, l.colour)}
-                      alt={p.name}
-                    />
-                    <div>
-                      <b>{p.name}</b>
-                      <p>
-                        Size: {l.size} / Colour: {l.colour}
-                      </p>
-                      <small>Qty: {l.quantity}</small>
-                    </div>
-                    <b>{money(p.price * l.quantity)}</b>
+                <div className="order-product" key={i}>
+                  <ProductThumb product={p} colour={l.colour} fallback={l.image} />
+                  <div>
+                    <b>{l.name ?? p?.name ?? "Item no longer sold"}</b>
+                    <p>
+                      {l.colour}, size {l.size}
+                    </p>
+                    <small>Qty: {l.quantity}</small>
                   </div>
-                )
+                  <b>{linePrice(l, p)}</b>
+                </div>
               );
             })}
             <Progress order={o} />
@@ -126,12 +127,12 @@ export function OrdersPage() {
                 {canCustomerCancelOrder(o) ? (
                   <>
                     <Button variant="outline" onClick={() => setCancel(o)}>
-                      Cancel Order
+                      Cancel order
                     </Button>
                     {o.tracking && (
                       <Button onClick={() => open(o, true)}>
                         <Truck />
-                        Track Order
+                        Track order
                       </Button>
                     )}
                   </>
@@ -144,25 +145,25 @@ export function OrdersPage() {
                       </Button>
                     )}
                     <Button onClick={() => repeat(o)}>
-                      Buy Again <ArrowRight />
+                      Buy again
                     </Button>
                   </>
                 ) : ["Ready to ship", "Pickup scheduled", "Picked up", "In transit", "Out for delivery", "NDR — action required", "RTO initiated"].includes(customerOrderStatus(o)) ? (
                   o.tracking ? (
                     <Button onClick={() => open(o, true)}>
                       <Truck />
-                      Track Order
+                      Track order
                     </Button>
                   ) : (
                     <span className="self-center text-xs text-muted-foreground">Tracking details are being linked.</span>
                   )
                 ) : (
                   <Button onClick={() => repeat(o)}>
-                    Buy Again <ArrowRight />
+                    Buy again
                   </Button>
                 )}
                 <Button variant="outline" onClick={() => open(o)}>
-                  View Details
+                  View details
                 </Button>
               </div>
             </div>
@@ -170,7 +171,7 @@ export function OrdersPage() {
         ))}
         {!orders.length && (
           <div className="empty-state">
-            <Package size={36} />
+            <span className="empty-mark" aria-hidden="true" />
             <h2>No {tab === "All Orders" ? "" : tab.toLowerCase()} orders yet</h2>
             <Button variant="outline" onClick={() => setTab("All Orders")}>
               View all orders
@@ -194,18 +195,16 @@ export function OrdersPage() {
             {detail.items.map((l, i) => {
               const p = products.find((p) => p.id === l.productId);
               return (
-                p && (
-                  <div className="summary-item" key={i}>
-                    <img src={imageFor(p, l.colour)} alt={p.name} />
-                    <div>
-                      <b>{p.name}</b>
-                      <small>
-                        {l.size} / {l.colour} · Qty {l.quantity}
-                      </small>
-                    </div>
-                    <b>{money(p.price * l.quantity)}</b>
+                <div className="summary-item" key={i}>
+                  <ProductThumb product={p} colour={l.colour} fallback={l.image} />
+                  <div>
+                    <b>{l.name ?? p?.name ?? "Item no longer sold"}</b>
+                    <small>
+                      {l.colour}, size {l.size}, qty {l.quantity}
+                    </small>
                   </div>
-                )
+                  <b>{linePrice(l, p)}</b>
+                </div>
               );
             })}
             {detail.shippingAddress ? (
@@ -311,12 +310,12 @@ function TrackingDetails({ order }: { order: Order }) {
       {t.state === "unavailable" && <p>Live tracking isn’t available right now. Please try again later.</p>}
       {t.state === "tracking" && t.stale && <p><small>We couldn’t refresh tracking just now; these are the latest saved updates.</small></p>}
       {t.state === "tracking" && t.events.length > 0 && (
-        <ol className="space-y-2 border-l border-neutral-200 pl-4 text-sm dark:border-neutral-800">
+        <ol className="tracking-events">
           {t.events.slice(0, 15).map((e, i) => (
             <li key={`${e.time}-${i}`}>
               <b>{e.activity}</b>
               <br />
-              <small>{[e.location, e.time].filter(Boolean).join(" · ")}</small>
+              <small>{[e.location, e.time].filter(Boolean).join(", ")}</small>
             </li>
           ))}
         </ol>
@@ -346,8 +345,8 @@ function Progress({ order }: { order: Order }) {
         ))}
       </div>
       {isException && (
-        <p className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900" role="status">
-          {currentStatus}{order.shippingLastEventLabel ? ` · ${order.shippingLastEventLabel}` : ""}
+        <p className="order-exception" role="status">
+          {currentStatus}{order.shippingLastEventLabel ? `: ${order.shippingLastEventLabel}` : ""}
         </p>
       )}
     </div>

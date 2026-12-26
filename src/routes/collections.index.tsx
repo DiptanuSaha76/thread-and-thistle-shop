@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { Breadcrumb, ProductGrid } from "@/components/store/shared";
-import { products, pageHead } from "@/lib/store/catalogue";
+import { CatalogueStatus } from "@/components/store/shared";
+import { colourHex, pageHead, productColours, products, variants } from "@/lib/store/catalogue";
+import { designPairs, pictures, teeFacts, type TeeLight } from "@/lib/store/tees";
 import { useStore } from "@/lib/store/state";
 
 export const Route = createFileRoute("/collections/")({
@@ -13,33 +13,76 @@ export const Route = createFileRoute("/collections/")({
   component: CollectionsIndex,
 });
 
+/** Cloth colours in the shop with how many tees come in each. */
+function clothColours() {
+  const found = new Map<string, { hex: string; count: number }>();
+  for (const product of products)
+    for (const name of productColours(product)) {
+      const hex =
+        variants.get(product.id)?.find((v) => v.colour === name)?.hex ??
+        colourHex(name) ??
+        "#777777";
+      found.set(name, { hex, count: (found.get(name)?.count ?? 0) + 1 });
+    }
+  return [...found].sort(([a], [b]) => a.localeCompare(b));
+}
+
 function CollectionsIndex() {
   const store = useStore();
+  const pairs = designPairs();
+  // The two doors keep their place while the catalogue loads.
+  const paired = !store.catalogueReady || pairs.length > 0;
+  const door = (light: TeeLight, title: string, text: string) => {
+    const tee = pairs[8]?.[light] ?? pairs[0]?.[light];
+    const picture = tee && pictures(tee)[0];
+    const count = products.filter((p) => teeFacts(p).light === light).length;
+    return (
+      <Link to="/shop" search={{ light }} className="light-door" data-light={light}>
+        {picture && <img src={picture.src} alt="" width={1600} height={2000} />}
+        <span>
+          <b>{title}</b>
+          {text} {count > 0 && `${count} tees.`}
+        </span>
+      </Link>
+    );
+  };
 
   return (
-    <section className="container standard-page">
-      <Breadcrumb name="Collections" />
-      <div className="collections-intro">
-        <span className="eyebrow">LESS, BUT BETTER</span>
-        <h1>Our Collections</h1>
-        <p className="page-subtitle">The pieces that make every day feel like you.</p>
+    <section className="collections-page">
+      <div className="container page-head">
+        <h1>Collections</h1>
+        <p>
+          {paired
+            ? "Two sets of the same design numbers. One was shot in the studio, one in daylight."
+            : "Every tee we make, by the colour of its cloth."}
+        </p>
       </div>
-      <Link to="/collections/$slug" params={{ slug: "t-shirts" }} className="collection-tile-title">
-        T-SHIRTS <ArrowRight size={20} />
-      </Link>
-      <p className="collection-note">Colours &amp; styles · Premium 240 GSM cotton</p>
-      <div className="collections-cards">
-        {products.length > 0 ? (
-          <ProductGrid key={store.version} items={products.slice(0, 4)} />
+      {paired && (
+        <div className="light-doors">
+          {door("night", "Night", "Dark concrete and one lamp.")}
+          {door("day", "Day", "Sun, plaster and open air.")}
+        </div>
+      )}
+      <div className="container cloth-colours">
+        <h2>By colour</h2>
+        {products.length ? (
+          <ul>
+            {clothColours().map(([name, { hex, count }]) => (
+              <li key={name}>
+                <Link to="/shop" search={{ colour: name }}>
+                  <i style={{ backgroundColor: hex }} />
+                  {name}
+                  <small>{count}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <p className="info-note" role="status">
-            {!store.catalogueReady
-              ? "Loading products…"
-              : store.catalogueError
-                ? "We couldn't load products right now. Please refresh the page."
-                : "No products are currently available."}
-          </p>
+          <CatalogueStatus empty="No products are currently available." />
         )}
+        <Link to="/collections/$slug" params={{ slug: "t-shirts" }} className="text-link">
+          All t-shirts
+        </Link>
       </div>
     </section>
   );
